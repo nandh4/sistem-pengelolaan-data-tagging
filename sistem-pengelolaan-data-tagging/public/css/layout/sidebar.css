@@ -1,0 +1,1163 @@
+
+/* =========================================================
+   SIDEBAR - SISTEM PENGELOLAAN DATA TAGGING
+   BPS PROVINSI SUMATERA SELATAN
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SIDEBAR UTAMA
+========================================================= */
+
+.sidebar {
+    width: 280px;
+    height: auto;
+    min-height: 100%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-right: 3px solid #F28C28;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px 16px;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(242, 140, 40, 0.12),
+            transparent 32%
+        ),
+        linear-gradient(
+            155deg,
+            #102844 0%,
+            #17365D 45%,
+            #244B73 100%
+        );
+
+    color: #FFFFFF;
+
+    box-shadow: 5px 0 28px rgba(16, 40, 68, 0.18);
+
+    z-index: 1100;
+    isolation: isolate;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    transition:
+        width 0.4s cubic-bezier(.4,0,.2,1),
+        padding 0.4s ease;
+
+    animation: sidebarAppear 0.65s ease both;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.22);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(242,140,40,0.7);
+}
+
+/* =========================================================
+   ANIMASI SIDEBAR
+========================================================= */
+
+@keyframes sidebarAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   DEKORASI SIDEBAR
+   BENTUK DAN EFEK DISESUAIKAN DENGAN DASHBOARD
+========================================================= */
+
+.sidebar-decoration {
+    position: absolute;
+    z-index: -1;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    border: none;
+    will-change: transform;
+
+    filter: blur(2px);
+}
+
+/* LINGKARAN 1 - ORANGE */
+
+.sidebar-decoration-one {
+    width: 230px;
+    height: 230px;
+
+    top: 90px;
+    right: -135px;
+
+    background: radial-gradient(
+        circle,
+        rgba(242,140,40,0.22) 0%,
+        rgba(242,140,40,0.12) 40%,
+        rgba(242,140,40,0.035) 70%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatOne 10s ease-in-out infinite;
+}
+
+/* LINGKARAN 2 - HIJAU */
+
+.sidebar-decoration-two {
+    width: 190px;
+    height: 190px;
+
+    bottom: 90px;
+    left: -115px;
+
+    background: radial-gradient(
+        circle,
+        rgba(38,150,111,0.23) 0%,
+        rgba(38,150,111,0.12) 42%,
+        rgba(38,150,111,0.035) 72%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatTwo 12s ease-in-out infinite;
+}
+
+/* LINGKARAN 3 - BIRU */
+
+.sidebar-decoration-three {
+    width: 125px;
+    height: 125px;
+
+    top: 42%;
+    right: 15px;
+
+    background: radial-gradient(
+        circle,
+        rgba(39,133,199,0.25) 0%,
+        rgba(39,133,199,0.13) 45%,
+        rgba(39,133,199,0.035) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatThree 8s ease-in-out infinite;
+}
+
+/* LINGKARAN 4 - ORANGE MUDA */
+
+.sidebar-decoration-four {
+    width: 100px;
+    height: 100px;
+
+    top: 23%;
+    left: 20px;
+
+    background: radial-gradient(
+        circle,
+        rgba(246,184,75,0.19) 0%,
+        rgba(246,184,75,0.09) 48%,
+        rgba(246,184,75,0.025) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatFour 9s ease-in-out infinite;
+}
+
+/* LINGKARAN 5 - HIJAU MUDA */
+
+.sidebar-decoration-five {
+    width: 155px;
+    height: 155px;
+
+    bottom: 22%;
+    right: -75px;
+
+    background: radial-gradient(
+        circle,
+        rgba(105,214,161,0.19) 0%,
+        rgba(105,214,161,0.10) 45%,
+        rgba(105,214,161,0.025) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatFive 11s ease-in-out infinite;
+}
+
+/* =========================================================
+   ANIMASI LINGKARAN
+========================================================= */
+
+@keyframes sidebarCircleFloatOne {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(-15px,25px) scale(1.12);
+    }
+}
+
+@keyframes sidebarCircleFloatTwo {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px,-25px) scale(1.1);
+    }
+}
+
+@keyframes sidebarCircleFloatThree {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-22px) scale(1.15);
+    }
+}
+
+@keyframes sidebarCircleFloatFour {
+    0%, 100% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(15px,18px) scale(1.1);
+    }
+}
+
+@keyframes sidebarCircleFloatFive {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(-20px,-18px) scale(1.12);
+    }
+}
+
+/* =========================================================
+   POLA GRID DEKORATIF
+========================================================= */
+
+.sidebar::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    top: 0;
+    right: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.8),
+        transparent 75%
+    );
+}
+
+/* CAHAYA DEKORATIF */
+
+.sidebar::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 180px;
+    height: 180px;
+
+    top: 38%;
+    left: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(242,140,40,0.07);
+    filter: blur(45px);
+
+    pointer-events: none;
+
+    animation: sidebarGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes sidebarGlow {
+    from {
+        transform: translate(0,0);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: translate(35px,25px);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   HEADER SIDEBAR
+========================================================= */
+
+.sidebar-header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 35px;
+    padding-top: 40px;
+
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   TOMBOL COLLAPSE
+========================================================= */
+
+.sidebar-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 11px;
+
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(8px);
+
+    color: #FFFFFF;
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: #F28C28;
+    border-color: #F28C28;
+    box-shadow: 0 5px 16px rgba(242,140,40,0.28);
+}
+
+.sidebar-toggle:active {
+    transform: none;
+}
+
+.sidebar-toggle i {
+    transition: color 0.3s ease;
+}
+
+/* =========================================================
+   TOMBOL HAMBURGER MOBILE
+========================================================= */
+
+.mobile-sidebar-toggle {
+    display: none;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.sidebar-brand {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 12px;
+
+    transition: all 0.35s ease;
+}
+
+/* LOGO */
+
+.brand-icon {
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px;
+
+    background: #FFFFFF;
+    border: 2px solid rgba(255,255,255,0.75);
+    border-radius: 19px;
+
+    box-shadow:
+        0 7px 20px rgba(0,0,0,0.17),
+        0 0 0 5px rgba(255,255,255,0.045);
+
+    animation: logoFloat 3s ease-in-out infinite;
+
+    transition:
+        box-shadow 0.3s ease,
+        border-radius 0.3s ease;
+}
+
+.brand-icon img {
+    width: 180%;
+    height: 180%;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-icon:hover {
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.22),
+        0 0 0 7px rgba(242,140,40,0.12);
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================================
+   TEKS BRAND
+========================================================= */
+
+.brand-text {
+    width: 100%;
+    text-align: center;
+
+    animation: brandTextAppear 0.8s ease both;
+    animation-delay: 0.15s;
+}
+
+.brand-text h2 {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 850;
+    letter-spacing: 0.8px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+    color: #FFFFFF;
+
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.brand-text p {
+    margin: 7px 0 0;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: #D8E7F5;
+    letter-spacing: 0.2px;
+}
+
+@keyframes brandTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   JUDUL MENU
+========================================================= */
+
+.menu-title {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: 13px;
+    padding-left: 10px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    color: #BBD0E5;
+    white-space: nowrap;
+}
+
+.menu-title span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-title span::before {
+    content: "";
+
+    width: 17px;
+    height: 2px;
+
+    border-radius: 5px;
+    background: #F28C28;
+}
+
+/* =========================================================
+   MENU SIDEBAR
+========================================================= */
+
+.sidebar-menu {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    flex-shrink: 0;
+}
+
+.sidebar-menu a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    color: #EAF2FA;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    opacity: 0;
+
+    animation: menuAppear 0.5s ease forwards;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.sidebar-menu a:nth-child(1) {
+    animation-delay: 0.12s;
+}
+
+.sidebar-menu a:nth-child(2) {
+    animation-delay: 0.19s;
+}
+
+.sidebar-menu a:nth-child(3) {
+    animation-delay: 0.26s;
+}
+
+.sidebar-menu a:nth-child(4) {
+    animation-delay: 0.33s;
+}
+
+.sidebar-menu a:nth-child(5) {
+    animation-delay: 0.40s;
+}
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   GARIS MENU AKTIF
+========================================================= */
+
+.sidebar-menu a::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 20%;
+
+    width: 4px;
+    height: 60%;
+
+    background: #F28C28;
+    border-radius: 0 5px 5px 0;
+
+    transform: scaleY(0);
+    transform-origin: center;
+
+    transition: transform 0.3s ease;
+}
+
+/* =========================================================
+   HOVER MENU
+========================================================= */
+
+.sidebar-menu a:hover {
+    background: rgba(255,255,255,0.105);
+    border-color: rgba(255,255,255,0.09);
+
+    color: #FFFFFF;
+
+    transform: translateX(5px);
+
+    box-shadow: 0 5px 14px rgba(0,0,0,0.09);
+}
+
+.sidebar-menu a:hover .menu-icon {
+    color: #F6B84B;
+    transform: scale(1.16) rotate(-5deg);
+}
+
+/* =========================================================
+   MENU AKTIF
+========================================================= */
+
+.sidebar-menu a.active {
+    background: linear-gradient(
+        110deg,
+        rgba(242,140,40,0.24),
+        rgba(255,255,255,0.13)
+    );
+
+    border-color: rgba(242,140,40,0.35);
+
+    color: #FFFFFF;
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.12),
+        inset 0 0 15px rgba(255,255,255,0.025);
+}
+
+.sidebar-menu a.active::before {
+    transform: scaleY(1);
+}
+
+.sidebar-menu a.active .menu-icon {
+    color: #F6B84B;
+}
+
+/* =========================================================
+   ICON MENU
+========================================================= */
+
+.menu-icon {
+    width: 23px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    color: #C9D9E9;
+
+    transition:
+        transform 0.35s ease,
+        color 0.3s ease;
+}
+
+/* =========================================================
+   SIDEBAR COLLAPSED
+========================================================= */
+
+body.sidebar-closed .sidebar {
+    width: 76px;
+    padding: 20px 10px;
+}
+
+body.sidebar-closed .sidebar-header {
+    padding-top: 48px;
+    align-items: center;
+}
+
+body.sidebar-closed .sidebar-toggle {
+    right: 9px;
+}
+
+body.sidebar-closed .sidebar-brand {
+    gap: 0;
+}
+
+body.sidebar-closed .brand-icon {
+    width: 43px;
+    height: 43px;
+    padding: 5px;
+    border-radius: 12px;
+}
+
+body.sidebar-closed .brand-text {
+    display: none;
+}
+
+body.sidebar-closed .menu-title {
+    display: none;
+}
+
+body.sidebar-closed .sidebar-menu {
+    gap: 9px;
+}
+
+body.sidebar-closed .sidebar-menu a {
+    justify-content: center;
+    padding: 13px 5px;
+}
+
+body.sidebar-closed .sidebar-menu a span:not(.menu-icon) {
+    display: none;
+}
+
+body.sidebar-closed .sidebar-menu a::before {
+    display: block;
+}
+
+body.sidebar-closed .menu-icon {
+    width: 28px;
+    font-size: 19px;
+}
+
+/* MENU AKTIF SAAT SIDEBAR TERTUTUP */
+
+body.sidebar-closed .sidebar-menu a.active {
+    background: linear-gradient(
+        145deg,
+        rgba(242,140,40,0.28),
+        rgba(255,255,255,0.12)
+    );
+
+    color: #FFFFFF;
+    font-weight: 700;
+
+    border-color: rgba(242,140,40,0.3);
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+body.sidebar-closed .sidebar-menu a.active::before {
+    display: block;
+    transform: scaleY(1);
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    width: calc(100% - 280px);
+    margin-left: 280px;
+
+    min-height: 100vh;
+    min-width: 0;
+
+    transition:
+        width 0.4s cubic-bezier(.4,0,.2,1),
+        margin-left 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+body.sidebar-closed .main-content {
+    width: calc(100% - 76px);
+    margin-left: 76px;
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .mobile-sidebar-toggle {
+        display: none !important;
+    }
+
+    body:not(.sidebar-closed) .sidebar {
+        width: 280px;
+        transform: translateX(0);
+    }
+
+    body.sidebar-closed .sidebar {
+        width: 76px;
+        padding: 20px 10px;
+        transform: translateX(0);
+    }
+
+    body.sidebar-closed .sidebar-toggle {
+        display: flex !important;
+    }
+
+    .main-content {
+        width: calc(100% - 280px);
+        margin-left: 280px;
+    }
+
+    body.sidebar-closed .main-content {
+        width: calc(100% - 76px);
+        margin-left: 76px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .sidebar {
+        width: 280px;
+    }
+
+    body.sidebar-closed .sidebar {
+        width: 76px;
+    }
+
+    .main-content {
+        width: calc(100% - 280px);
+        margin-left: 280px;
+    }
+
+    body.sidebar-closed .main-content {
+        width: calc(100% - 76px);
+        margin-left: 76px;
+    }
+}
+
+/* =========================================================
+   BODY SEBAGAI ACUAN TINGGI SIDEBAR
+========================================================= */
+
+html,
+body {
+    position: relative;
+}
+
+/* =========================================================
+   FOCUS KEYBOARD
+========================================================= */
+
+.sidebar-toggle:focus-visible,
+.sidebar-menu a:focus-visible {
+    outline: 2px solid #F6B84B;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   TRANSISI IKON DAN MENU
+========================================================= */
+
+.sidebar-menu a:active {
+    transform: scale(0.98);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar,
+    .sidebar *,
+    .main-content,
+    .mobile-sidebar-toggle {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   SIDEBAR - PENYESUAIAN WARNA BARU
+   DEEP BLUE GRADIENT + ORANGE BPS
+   ========================================================= */
+
+/* SIDEBAR UTAMA */
+
+.sidebar {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(242, 140, 40, 0.13),
+            transparent 34%
+        ),
+        linear-gradient(
+            145deg,
+            #1D3B5A 0%,
+            #244B6B 52%,
+            #315F7B 100%
+        );
+
+    box-shadow:
+        5px 0 28px rgba(23, 54, 93, 0.16),
+        2px 0 8px rgba(23, 54, 93, 0.06);
+}
+
+/* DEKORASI ORANGE */
+
+.sidebar-decoration-one {
+    background: radial-gradient(
+        circle,
+        rgba(242, 140, 40, 0.24) 0%,
+        rgba(242, 140, 40, 0.12) 42%,
+        rgba(242, 140, 40, 0.035) 72%,
+        transparent 100%
+    );
+}
+
+/* DEKORASI HIJAU */
+
+.sidebar-decoration-two {
+    background: radial-gradient(
+        circle,
+        rgba(76, 183, 145, 0.23) 0%,
+        rgba(76, 183, 145, 0.11) 42%,
+        rgba(76, 183, 145, 0.035) 72%,
+        transparent 100%
+    );
+}
+
+/* DEKORASI BIRU */
+
+.sidebar-decoration-three {
+    background: radial-gradient(
+        circle,
+        rgba(111, 190, 225, 0.25) 0%,
+        rgba(111, 190, 225, 0.12) 45%,
+        rgba(111, 190, 225, 0.035) 75%,
+        transparent 100%
+    );
+}
+
+/* DEKORASI ORANGE MUDA */
+
+.sidebar-decoration-four {
+    background: radial-gradient(
+        circle,
+        rgba(255, 190, 110, 0.20) 0%,
+        rgba(255, 190, 110, 0.09) 48%,
+        rgba(255, 190, 110, 0.025) 75%,
+        transparent 100%
+    );
+}
+
+/* DEKORASI HIJAU MUDA */
+
+.sidebar-decoration-five {
+    background: radial-gradient(
+        circle,
+        rgba(105, 214, 161, 0.20) 0%,
+        rgba(105, 214, 161, 0.10) 45%,
+        rgba(105, 214, 161, 0.025) 75%,
+        transparent 100%
+    );
+}
+
+/* GRID SIDEBAR */
+
+.sidebar::before {
+    opacity: 0.09;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.15) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.15) 1px,
+            transparent 1px
+        );
+}
+
+/* CAHAYA DEKORATIF */
+
+.sidebar::after {
+    background: rgba(242, 140, 40, 0.085);
+}
+
+/* TOMBOL HAMBURGER */
+
+.sidebar-toggle {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.24);
+}
+
+.sidebar-toggle:hover {
+    background: #F28C28;
+    border-color: #F28C28;
+
+    box-shadow:
+        0 5px 17px rgba(242,140,40,0.30);
+}
+
+/* TEKS BRAND */
+
+.brand-text h2 {
+    color: #FFFFFF;
+    text-shadow: 0 2px 9px rgba(10,30,50,0.20);
+}
+
+.brand-text p {
+    color: #E0ECF5;
+}
+
+/* JUDUL MENU */
+
+.menu-title {
+    color: #D1E0ED;
+}
+
+.menu-title span::before {
+    background: #F28C28;
+    box-shadow: 0 0 8px rgba(242,140,40,0.35);
+}
+
+/* MENU SIDEBAR */
+
+.sidebar-menu a {
+    color: #EDF4FA;
+}
+
+.menu-icon {
+    color: #C9DCEB;
+}
+
+/* HOVER MENU */
+
+.sidebar-menu a:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.14);
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 5px 15px rgba(12,35,55,0.12);
+}
+
+.sidebar-menu a:hover .menu-icon {
+    color: #FFC16B;
+}
+
+/* MENU AKTIF */
+
+.sidebar-menu a.active {
+    background: linear-gradient(
+        110deg,
+        rgba(242,140,40,0.30),
+        rgba(255,255,255,0.13)
+    );
+
+    border-color: rgba(255,177,91,0.40);
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 5px 16px rgba(12,35,55,0.15),
+        inset 0 0 15px rgba(255,255,255,0.035);
+}
+
+.sidebar-menu a.active::before {
+    background: #FFB45C;
+}
+
+.sidebar-menu a.active .menu-icon {
+    color: #FFC16B;
+}
+
+/* MENU AKTIF SAAT SIDEBAR COLLAPSED */
+
+body.sidebar-closed .sidebar-menu a.active {
+    background: linear-gradient(
+        145deg,
+        rgba(242,140,40,0.32),
+        rgba(255,255,255,0.14)
+    );
+
+    border-color: rgba(255,177,91,0.38);
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.27);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(242,140,40,0.80);
+}

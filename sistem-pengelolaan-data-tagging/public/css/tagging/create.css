@@ -1,0 +1,1126 @@
+
+/* =========================================================
+   CREATE TAGGING
+   SISTEM PENGELOLAAN DATA TAGGING
+   Design mengikuti Dashboard dan Halaman Daftar Tagging
+========================================================= */
+
+:root {
+    --create-primary: #17365D;
+    --create-primary-dark: #102844;
+    --create-blue: #2785C7;
+    --create-blue-light: #EAF2FA;
+    --create-orange: #F28C28;
+    --create-orange-dark: #E87525;
+    --create-green: #26966F;
+
+    --create-text: #34445C;
+    --create-muted: #8491A5;
+    --create-border: #E8EDF3;
+    --create-background: #F3F6FA;
+
+    --create-shadow:
+        0 4px 18px rgba(20, 45, 80, .07);
+
+    --create-shadow-hover:
+        0 9px 25px rgba(20, 45, 80, .11);
+}
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+
+.create-form-container {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid var(--create-border);
+    border-radius: 16px;
+
+    padding: 26px;
+
+    box-shadow: var(--create-shadow);
+
+    margin-bottom: 30px;
+
+    transition:
+        box-shadow .35s ease,
+        border-color .35s ease,
+        transform .35s ease;
+
+    animation: createFadeUp .7s ease both;
+}
+
+.create-form-container:hover {
+    border-color: #D8E3EF;
+    box-shadow: var(--create-shadow-hover);
+}
+
+/* =========================================================
+   FORM HEADER
+========================================================= */
+
+.create-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 24px;
+    padding-bottom: 19px;
+
+    border-bottom: 1px solid var(--create-border);
+
+    animation: createFadeLeft .65s ease .1s both;
+}
+
+.create-form-title {
+    
+}
+
+.create-form-title-icon {
+    position: relative;
+    overflow: hidden;
+
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #EAF2FA,
+        #DCEAF8
+    );
+
+    color: var(--create-primary);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    flex-shrink: 0;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+}
+
+.create-form-title-icon::after {
+    content: "";
+    position: absolute;
+
+    top: -60%;
+    left: -100%;
+
+    width: 55%;
+    height: 220%;
+
+    background: rgba(255, 255, 255, .55);
+
+    transform: rotate(25deg);
+    transition: left .6s ease;
+}
+
+.create-form-title-icon:hover {
+    transform: rotate(-8deg) scale(1.08);
+
+    background: linear-gradient(
+        135deg,
+        #DCEAF8,
+        #C9DDF1
+    );
+
+    box-shadow: 0 5px 13px rgba(23, 54, 93, .13);
+}
+
+.create-form-title-icon:hover::after {
+    left: 150%;
+}
+
+.create-form-title h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--create-primary);
+
+    margin: 0;
+    line-height: 1.4;
+}
+
+.create-form-title p {
+    color: var(--create-muted);
+    font-size: 12px;
+
+    margin: 5px 0 0;
+    line-height: 1.6;
+}
+
+.required-info {
+    font-size: 11px;
+    color: #7C8798;
+    flex-shrink: 0;
+}
+
+.required {
+    color: #E05252;
+    font-weight: 700;
+}
+
+/* =========================================================
+   ERROR VALIDATION
+========================================================= */
+
+.create-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #FFF0F0;
+    border: 1px solid #F5C6CB;
+    color: #B42332;
+
+    border-radius: 10px;
+    padding: 14px 17px;
+
+    margin-bottom: 21px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    animation: createFadeUp .45s ease both;
+}
+
+.create-error-icon {
+    flex-shrink: 0;
+    font-size: 17px;
+    margin-top: 1px;
+}
+
+.create-error-content {
+    min-width: 0;
+}
+
+.create-error strong {
+    font-weight: 700;
+}
+
+.create-error ul {
+    padding-left: 19px;
+    margin: 7px 0 0;
+}
+
+.create-error li {
+    margin-bottom: 3px;
+}
+
+/* =========================================================
+   FORM SECTION
+========================================================= */
+
+.data-section {
+    position: relative;
+
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 22px;
+
+    border: 1px solid var(--create-border);
+    border-radius: 13px;
+
+    margin-bottom: 20px;
+
+    background: #ffffff;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+
+    opacity: 0;
+    animation: createFadeUp .65s ease forwards;
+}
+
+.data-section:nth-child(1) {
+    animation-delay: .15s;
+}
+
+.data-section:nth-child(2) {
+    animation-delay: .28s;
+}
+
+.data-section:nth-child(3) {
+    animation-delay: .41s;
+}
+
+.data-section:hover {
+    border-color: #C5D8E9;
+
+    box-shadow:
+        0 6px 18px rgba(23, 54, 93, .07);
+
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   FORM SECTION HEADING
+========================================================= */
+
+.form-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.form-section-heading h4 {
+    color: var(--create-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin: 0;
+    line-height: 1.5;
+}
+
+.form-section-heading p {
+    color: var(--create-muted);
+
+    font-size: 11px;
+
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+.form-section-number {
+    position: relative;
+    overflow: hidden;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #EAF2FA,
+        #DCEAF8
+    );
+
+    color: var(--create-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+}
+
+.form-section-number::after {
+    content: "";
+
+    position: absolute;
+    top: -50%;
+    left: -100%;
+
+    width: 50%;
+    height: 200%;
+
+    background: rgba(255, 255, 255, .6);
+
+    transform: rotate(25deg);
+    transition: left .5s ease;
+}
+
+.data-section:hover .form-section-number {
+    transform: rotate(-7deg) scale(1.09);
+
+    background: linear-gradient(
+        135deg,
+        #DCEAF8,
+        #C9DDF1
+    );
+
+    box-shadow: 0 5px 12px rgba(23, 54, 93, .15);
+}
+
+.data-section:hover .form-section-number::after {
+    left: 150%;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.create-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 19px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.create-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+
+    animation: createFieldIn .5s ease both;
+}
+
+.create-form-group:nth-child(1) {
+    animation-delay: .12s;
+}
+
+.create-form-group:nth-child(2) {
+    animation-delay: .19s;
+}
+
+.create-form-group:nth-child(3) {
+    animation-delay: .26s;
+}
+
+.create-form-group:nth-child(4) {
+    animation-delay: .33s;
+}
+
+.create-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.create-form-group label {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #34445C;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   INPUT DAN SELECT
+========================================================= */
+
+.create-form-group input,
+.create-form-group select {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    border: 1px solid #DCE3ED;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #34445C;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease,
+        background .25s ease;
+}
+
+.create-form-group input:hover,
+.create-form-group select:hover {
+    border-color: #B8CDE1;
+    background: #FCFDFF;
+}
+
+.create-form-group input:focus,
+.create-form-group select:focus {
+    border-color: var(--create-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(39, 133, 199, .11);
+
+    transform: translateY(-1px);
+}
+
+.create-form-group input::placeholder {
+    color: #A5AFBD;
+    opacity: 1;
+}
+
+.create-form-group select {
+    cursor: pointer;
+}
+
+.create-form-group select option {
+    color: #34445C;
+    background: #ffffff;
+}
+
+.create-form-group input.is-invalid,
+.create-form-group select.is-invalid {
+    border-color: #E05252 !important;
+    background: #FFFAFA !important;
+
+    box-shadow:
+        0 0 0 3px rgba(224, 82, 82, .08) !important;
+}
+
+.field-error {
+    color: #D64545;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    animation: createFadeUp .25s ease both;
+}
+
+.input-help {
+    font-size: 10px;
+    color: #8A96A8;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   STATUS NOTE
+========================================================= */
+
+.form-status-note {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    background: #F1F6FC;
+    border: 1px solid #E4EDF7;
+
+    border-radius: 9px;
+
+    color: #526B8B;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    margin-top: 17px;
+
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.form-status-note:hover {
+    background: #E8F1FB;
+    border-color: #D6E5F4;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 4px 12px rgba(23, 54, 93, .06);
+}
+
+.form-status-note i {
+    margin-top: 2px;
+
+    color: var(--create-blue);
+
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   FORM BUTTONS
+========================================================= */
+
+.create-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 11px;
+
+    margin-top: 23px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--create-border);
+
+    animation: createFadeUp .6s ease .55s both;
+}
+
+.create-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 10px 19px;
+
+    border-radius: 8px;
+    border: 1px solid transparent;
+
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+}
+
+.create-button i,
+.create-button span {
+    position: relative;
+    z-index: 2;
+}
+
+/* Efek kilau tombol */
+
+.create-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: -50%;
+    left: -110%;
+
+    width: 55%;
+    height: 200%;
+
+    background: linear-gradient(
+        115deg,
+        transparent,
+        rgba(255, 255, 255, .42),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    transition: left .65s ease;
+
+    z-index: 1;
+}
+
+.create-button:hover::before {
+    left: 160%;
+}
+
+/* TOMBOL KEMBALI */
+
+.create-back {
+    background: #F1F3F6;
+    color: #596579;
+
+    border-color: #E5E9EF;
+}
+
+.create-back:hover {
+    background: linear-gradient(
+        135deg,
+        var(--create-orange),
+        var(--create-orange-dark)
+    );
+
+    color: #ffffff;
+    border-color: var(--create-orange);
+
+    box-shadow:
+        0 6px 15px rgba(242, 140, 40, .23);
+}
+
+/* TOMBOL SIMPAN */
+
+.create-save {
+    background: linear-gradient(
+        135deg,
+        var(--create-primary),
+        #285B8D
+    );
+
+    color: #ffffff;
+
+    border-color: transparent;
+
+    box-shadow:
+        0 4px 10px rgba(23, 54, 93, .12);
+}
+
+.create-save:hover {
+    background: linear-gradient(
+        135deg,
+        var(--create-orange),
+        var(--create-orange-dark)
+    );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 7px 17px rgba(242, 140, 40, .25);
+}
+
+/* Efek umum tombol */
+
+.create-button:hover {
+    transform: translateY(-3px);
+}
+
+.create-button:active {
+    transform: translateY(-1px) scale(.97);
+}
+
+.create-button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+.create-button:disabled::before {
+    display: none;
+}
+
+/* =========================================================
+   ANIMASI HALAMAN CREATE
+========================================================= */
+
+@keyframes createFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes createFadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes createFieldIn {
+    from {
+        opacity: 0;
+        transform: translateY(11px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE LAPTOP KECIL
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .create-form-container {
+        padding: 23px;
+    }
+
+    .data-section {
+        padding: 20px;
+    }
+
+    .create-form-grid {
+        gap: 17px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .create-form-container {
+        padding: 21px;
+    }
+
+    .data-section {
+        padding: 18px;
+    }
+
+    .create-form-grid {
+        gap: 16px;
+    }
+
+    .create-form-title h3 {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* TOPBAR DAN PROFIL */
+
+    .top-bar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .header-right {
+        width: 100%;
+
+        display: flex;
+        justify-content: flex-end !important;
+        align-items: center;
+
+        margin-left: auto;
+        min-width: 0;
+    }
+
+    .user-profile-wrapper {
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    /* FORM CONTAINER */
+
+    .create-form-container {
+        width: 100%;
+
+        padding: 19px;
+
+        border-radius: 14px;
+    }
+
+    .create-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 12px;
+
+        margin-bottom: 19px;
+        padding-bottom: 16px;
+    }
+
+    .create-form-title {
+        width: 100%;
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .create-form-title-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 16px;
+        border-radius: 11px;
+    }
+
+    .create-form-title h3 {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .create-form-title p {
+        font-size: 11px;
+    }
+
+    .required-info {
+        align-self: flex-start;
+        font-size: 10px;
+    }
+
+    /* ERROR */
+
+    .create-error {
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    /* SECTION */
+
+    .data-section {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .form-section-heading {
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .form-section-heading h4 {
+        font-size: 13px;
+    }
+
+    .form-section-heading p {
+        font-size: 10px;
+    }
+
+    .form-section-number {
+        width: 29px;
+        height: 29px;
+        font-size: 11px;
+    }
+
+    /* FORM GRID */
+
+    .create-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .create-form-group,
+    .create-form-group.full-width {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .create-form-group label {
+        font-size: 11px;
+    }
+
+    .create-form-group input,
+    .create-form-group select {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .field-error,
+    .input-help {
+        font-size: 10px;
+    }
+
+    /* CATATAN KOORDINAT */
+
+    .form-status-note {
+        padding: 11px;
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    /* BUTTON */
+
+    .create-buttons {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        gap: 10px;
+
+        margin-top: 19px;
+        padding-top: 15px;
+    }
+
+    .create-button {
+        width: 100%;
+        min-height: 42px;
+
+        box-sizing: border-box;
+        padding: 11px 15px;
+
+        font-size: 11px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE HP KECIL
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .create-form-container {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .create-form-title h3 {
+        font-size: 14px;
+    }
+
+    .create-form-title-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .data-section {
+        padding: 14px;
+    }
+
+    .form-section-heading h4 {
+        font-size: 12px;
+    }
+
+    .create-form-grid {
+        gap: 14px;
+    }
+
+    .create-form-group input,
+    .create-form-group select {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .form-status-note {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE HP SANGAT KECIL
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .create-form-container {
+        padding: 13px;
+    }
+
+    .create-form-title h3 {
+        font-size: 13px;
+    }
+
+    .create-form-title p {
+        font-size: 10px;
+    }
+
+    .create-form-title-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .data-section {
+        padding: 12px;
+    }
+
+    .form-section-heading h4 {
+        font-size: 11px;
+    }
+
+    .form-section-heading p {
+        font-size: 9px;
+    }
+
+    .form-section-number {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+
+    .create-form-group label {
+        font-size: 10px;
+    }
+
+    .create-form-group input,
+    .create-form-group select {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .create-button {
+        font-size: 10px;
+        padding: 10px;
+    }
+
+    .form-status-note {
+        padding: 10px;
+        font-size: 9px;
+    }
+}
+
+/* =========================================================
+   AKSESIBILITAS ANIMASI
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .create-form-container,
+    .create-form-header,
+    .data-section,
+    .create-form-group,
+    .create-buttons,
+    .create-error {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .create-form-container,
+    .data-section,
+    .form-section-number,
+    .create-form-title-icon,
+    .create-form-group input,
+    .create-form-group select,
+    .create-button,
+    .form-status-note {
+        transition: none !important;
+    }
+
+    .create-button::before,
+    .create-form-title-icon::after,
+    .form-section-number::after {
+        display: none !important;
+    }
+}
