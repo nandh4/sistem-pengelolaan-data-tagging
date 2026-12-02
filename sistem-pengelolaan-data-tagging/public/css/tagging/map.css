@@ -1,0 +1,1631 @@
+
+/* =========================================================
+   HALAMAN LIHAT PETA
+   CSS KHUSUS - MENGIKUTI DESAIN INDEX TAGGING
+========================================================= */
+
+:root {
+    --blue: #2785C7;
+    --orange: #F28C28;
+    --edit-primary: #17365D;
+    --edit-orange: #F28C28;
+    --map-primary: #17365D;
+    --map-primary-dark: #102844;
+    --map-primary-light: #2785C7;
+
+    --map-orange: #E87525;
+    --map-orange-light: #F2A43C;
+
+    --map-green: #26966F;
+
+    --map-background: #F3F6FA;
+    --map-border: #E3EAF1;
+    --text: #243B53;
+
+    --map-text: #34495E;
+    --map-muted: #8996A6;
+
+    --map-shadow: 0 4px 14px rgba(23, 54, 93, .055);
+    --map-shadow-hover: 0 9px 22px rgba(23, 54, 93, .12);
+}
+
+
+/* =========================================================
+   TOPBAR - PROFIL PENGGUNA
+========================================================= */
+
+.top-bar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.user-profile-wrapper {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   FILTER PETA
+   MENGIKUTI FILTER DATA INDEX TAGGING
+========================================================= */
+
+.map-filter-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 22px;
+    margin-bottom: 20px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--map-border);
+    border-radius: 13px;
+
+    box-shadow: var(--map-shadow);
+
+    animation: mapFadeUp .7s ease both;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.map-filter-card:hover {
+    transform: translateY(-3px);
+    border-color: #CEDCE9;
+    box-shadow: var(--map-shadow-hover);
+}
+
+
+/* =========================================================
+   GRID FILTER
+========================================================= */
+
+.map-filter-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(0, 1fr);
+
+    gap: 16px;
+    align-items: end;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.map-filter-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.map-filter-card .form-group label {
+    color: #536477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUT WRAPPER
+========================================================= */
+
+.map-filter-card .input-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.map-filter-card .input-wrapper i {
+    position: absolute;
+
+    top: 50%;
+    left: 13px;
+
+    transform: translateY(-50%);
+
+    color: #94A1B1;
+    font-size: 13px;
+
+    pointer-events: none;
+
+    transition: color .25s ease;
+}
+
+.map-filter-card .input-wrapper:focus-within i {
+    color: var(--map-primary);
+}
+
+
+/* =========================================================
+   INPUT DAN SELECT
+========================================================= */
+
+.map-filter-card .form-control {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: 43px;
+
+    box-sizing: border-box;
+    padding: 0 13px;
+
+    border: 1px solid #DFE6ED;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #FBFCFE;
+    color: #42536A;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.map-filter-card .input-wrapper .form-control {
+    padding-left: 38px;
+}
+
+.map-filter-card .form-control:focus {
+    border-color: #5785AD;
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(49, 95, 136, .09);
+}
+
+.map-filter-card .form-control::placeholder {
+    color: #A4AFBD;
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+   MENGIKUTI BUTTON INDEX TAGGING
+========================================================= */
+
+.map-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.map-filter-card .btn-primary,
+.map-filter-card .btn-reset {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    min-height: 40px;
+    padding: 0 18px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+
+/* EFEK SHINE */
+
+.map-filter-card .btn-primary::before,
+.map-filter-card .btn-reset::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .4),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: left .6s ease;
+
+    pointer-events: none;
+}
+
+.map-filter-card .btn-primary:hover::before,
+.map-filter-card .btn-reset:hover::before {
+    left: 150%;
+}
+
+
+/* BUTTON CARI LOKASI */
+
+.map-filter-card .btn-primary {
+    border: 1px solid #17365D;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        110deg,
+        #17365D,
+        #2785C7
+    );
+
+    box-shadow: 0 5px 12px rgba(39, 133, 199, .20);
+}
+
+.map-filter-card .btn-primary:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        110deg,
+        #E87525,
+        #F2A43C
+    );
+
+    border-color: #E87525;
+
+    box-shadow: 0 7px 16px rgba(242, 140, 40, .25);
+}
+
+.map-filter-card .btn-primary:active {
+    transform: scale(.95);
+}
+
+
+/* BUTTON RESET */
+
+.map-filter-card .btn-reset {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border-radius: 9px;
+    color: #fd832c;
+    background: #ffffff;
+    border: 1px solid #E87525;
+    box-shadow: 0 3px 9px rgba(23, 54, 93, .07);
+}
+
+.map-filter-card .btn-reset:hover {
+    transform: translateY(-3px);
+
+    color: #ffffff;
+    background: linear-gradient(110deg, #E87525, #F2A43C);
+    border-color: #E87525;
+
+    box-shadow: 0 7px 16px rgba(242, 140, 40, .23);
+}
+
+.map-filter-card .btn-reset:active {
+    transform: scale(.95);
+}
+
+
+/* =========================================================
+   MAP CARD
+========================================================= */
+
+.map-card {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--map-border);
+    border-radius: 13px;
+
+    box-shadow: var(--map-shadow);
+
+    animation: mapFadeUp .85s ease both;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.map-card:hover {
+    transform: translateY(-3px);
+    border-color: #CEDCE9;
+    box-shadow: var(--map-shadow-hover);
+}
+
+
+/* =========================================================
+   HEADER PETA
+========================================================= */
+
+.map-card-header {
+    min-height: 70px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    padding: 15px 20px;
+
+    border-bottom: 1px solid #EDF0F4;
+    background: #FFFFFF;
+}
+
+.map-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 0;
+}
+
+.create-form-title-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+    background: #eaf1fb;
+    color: var(--edit-primary);
+
+    font-size: 19px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+}
+
+.create-form-title-icon:hover {
+    transform: rotate(-10deg) scale(1.1);
+    background: #dce9f8;
+    color: var(--edit-orange);
+    box-shadow: 0 5px 13px rgba(23, 54, 93, .12);
+}
+
+.map-card-heading h3 {
+    margin: 0 0 6px;
+
+    color: #17365D;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.map-card-heading p {
+    margin: 0;
+
+    color: #8996A6;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   LEGENDA PETA
+========================================================= */
+
+.map-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #8996A6;
+
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.legend-approved {
+    background: #28A745;
+}
+
+.legend-submitted {
+    background: #FFC107;
+}
+
+.legend-rejected {
+    background: #DC3545;
+}
+
+
+/* =========================================================
+   AREA PETA LEAFLET
+========================================================= */
+
+#map {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 550px;
+    min-height: 450px;
+
+    background: #E9EEF2;
+}
+
+
+/* =========================================================
+   LEAFLET POPUP
+========================================================= */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 11px;
+
+    box-shadow: 0 7px 22px rgba(23, 54, 93, .14);
+
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    width: 280px;
+    max-width: calc(100vw - 80px);
+    min-width: 0 !important;
+
+    max-height: calc(100vh - 140px);
+
+    box-sizing: border-box;
+
+    margin: 14px;
+    padding: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    line-height: 1.5;
+    font-family: inherit;
+}
+
+.tagging-popup {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   JUDUL POPUP
+========================================================= */
+
+.popup-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 13px;
+    padding-bottom: 11px;
+
+    border-bottom: 2px solid var(--orange);
+
+    color: #17365D;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.popup-title i {
+    flex-shrink: 0;
+
+    color: #E87525;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BARIS DETAIL POPUP
+========================================================= */
+
+.popup-row {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #EDF0F4;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    transition: background .2s ease;
+}
+
+.popup-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   LABEL DETAIL
+========================================================= */
+
+.popup-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--blue);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   NILAI DETAIL
+========================================================= */
+
+.popup-value {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* ASSIGNMENT ID */
+
+.popup-value-primary {
+    color: #17365D;
+    font-weight: 800;
+}
+
+
+/* NAMA USAHA */
+
+.popup-value-name {
+    color: #17365D;
+    font-weight: 700;
+}
+
+
+/* KODE WILAYAH */
+
+.popup-value-code {
+    color: #2785C7;
+    font-weight: 700;
+}
+
+
+/* KOORDINAT */
+
+.popup-value-coordinate {
+    color: #61758B;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   STATUS POPUP
+   WARNA MENGIKUTI STATUS BADGE INDEX
+========================================================= */
+
+.popup-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    transition: transform .2s ease;
+}
+
+.popup-status:hover {
+    transform: translateY(-2px);
+}
+
+.status-approved {
+    background: #E8F5ED;
+    color: #398257;
+}
+
+.status-submitted {
+    background: #FFF5DF;
+    color: #A77A27;
+}
+
+.status-rejected {
+    background: #FFF0F0;
+    color: #BD5151;
+}
+
+.status-other {
+    background: #EDF0F4;
+    color: #667487;
+}
+
+
+/* =========================================================
+   RINGKASAN DATA PETA
+========================================================= */
+
+.map-info {
+    width: 175px;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E3EAF1;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 14px rgba(23, 54, 93, .12);
+
+    color: #8996A6;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.map-info-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 7px;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid #EDF0F4;
+
+    color: #17365D;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.map-info-title i {
+    color: #E87525;
+}
+
+.map-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    color: #8996A6;
+}
+
+.map-info-row strong {
+    color: #405873;
+    font-weight: 800;
+}
+
+.map-info-row .info-total {
+    color: #17365D;
+}
+
+.map-info-row .info-approved {
+    color: #398257;
+}
+
+.map-info-row .info-submitted {
+    color: #A77A27;
+}
+
+.map-info-row .info-rejected {
+    color: #BD5151;
+}
+
+
+/* =========================================================
+   PESAN LOKASI TIDAK DITEMUKAN
+========================================================= */
+
+#map .map-empty-message {
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    margin: 0 !important;
+    padding: 20px;
+
+    background: transparent;
+
+    z-index: 500;
+
+    pointer-events: none;
+}
+
+/* KOTAK PESAN */
+
+#map .map-empty-message > i,
+#map .map-empty-message > h3,
+#map .map-empty-message > p {
+    width: 100%;
+    max-width: 380px;
+
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+
+    text-align: center;
+}
+
+#map .map-empty-message > i {
+    padding: 22px 22px 5px;
+
+    margin: 0;
+
+    border: 1px solid #E3EAF1;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+
+    color: #315F88;
+    font-size: 27px;
+}
+
+#map .map-empty-message > h3 {
+    padding: 8px 22px;
+
+    margin: 0;
+
+    border-left: 1px solid #E3EAF1;
+    border-right: 1px solid #E3EAF1;
+
+    color: #17365D;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#map .map-empty-message > p {
+    padding: 5px 22px 22px;
+
+    margin: 0;
+
+    border: 1px solid #E3EAF1;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+
+    color: #8996A6;
+    font-size: 11px;
+    line-height: 1.7;
+
+    box-shadow: 0 5px 20px rgba(23, 54, 93, .10);
+}
+
+
+/* =========================================================
+   ANIMASI
+========================================================= */
+
+@keyframes mapFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .map-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .map-filter-card {
+        padding: 19px;
+    }
+
+    .map-card-header {
+        padding: 15px 17px;
+    }
+
+    #map {
+        height: 500px;
+        min-height: 420px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET KECIL
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .map-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .map-legend {
+        width: 100%;
+        gap: 12px;
+    }
+
+    #map {
+        height: 480px;
+        min-height: 400px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE TOPBAR DAN MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* TOPBAR */
+
+    .main-content > .top-bar {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        box-sizing: border-box !important;
+    }
+
+    .main-content > .top-bar > .page-title {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .main-content > .top-bar > .header-right {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        flex: 1 1 auto !important;
+
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .main-content > .top-bar .user-profile-wrapper {
+        width: auto !important;
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .main-content > .top-bar .user-profile-button {
+        flex-shrink: 0 !important;
+    }
+
+
+    /* FILTER */
+
+    .map-filter-card {
+        padding: 16px;
+        border-radius: 11px;
+    }
+
+    .map-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .map-filter-card .form-group {
+        width: 100%;
+    }
+
+    .map-filter-card .form-group label {
+        font-size: 11px;
+    }
+
+    .map-filter-card .form-control {
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .map-filter-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 9px;
+        margin-top: 16px;
+    }
+
+    .map-filter-card .btn-primary,
+    .map-filter-card .btn-reset {
+        width: 100%;
+        min-height: 40px;
+    }
+
+
+    /* KARTU PETA */
+
+    .map-card {
+        border-radius: 11px;
+    }
+
+    .map-card-header {
+        padding: 14px;
+        gap: 13px;
+    }
+
+    .map-card-heading {
+        gap: 9px;
+    }
+
+    .create-form-title-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        font-size: 17px;
+    }
+
+    .map-card-heading h3 {
+        font-size: 13px;
+    }
+
+    .map-card-heading p {
+        font-size: 10px;
+    }
+
+
+    /* LEGENDA */
+
+    .map-legend {
+        gap: 10px;
+    }
+
+    .legend-item {
+        font-size: 10px;
+    }
+
+    .legend-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+
+    /* PETA */
+
+    #map {
+        height: 450px;
+        min-height: 380px;
+    }
+
+
+    /* RINGKASAN */
+
+    .map-info {
+        width: 155px;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .map-info-title {
+        font-size: 12px;
+    }
+
+    .map-info-row {
+        gap: 12px;
+    }
+
+
+    /* POPUP */
+
+    .leaflet-popup-content {
+        width: 230px;
+        max-width: calc(100vw - 70px);
+        max-height: calc(100vh - 110px);
+        margin: 11px;
+    }
+
+    .popup-title {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .popup-row {
+        margin-bottom: 8px;
+        padding-bottom: 7px;
+    }
+
+    .popup-label {
+        font-size: 10px;
+    }
+
+    .popup-value {
+        font-size: 11px;
+    }
+
+
+    /* PESAN KOSONG */
+
+    .map-empty-message {
+        width: calc(100% - 30px);
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE KECIL
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .map-filter-card {
+        padding: 14px;
+    }
+
+    .map-filter-grid {
+        gap: 12px;
+    }
+
+    .map-filter-actions {
+        flex-direction: column;
+    }
+
+    .map-filter-card .btn-primary,
+    .map-filter-card .btn-reset {
+        width: 100%;
+    }
+
+    .map-card-header {
+        padding: 12px;
+    }
+
+    .map-legend {
+        gap: 9px;
+    }
+
+    .legend-item {
+        font-size: 9px;
+    }
+
+    #map {
+        height: 430px;
+        min-height: 360px;
+    }
+
+    .map-info {
+        width: 140px;
+        padding: 9px 10px;
+        font-size: 9px;
+    }
+
+    .map-info-title {
+        font-size: 11px;
+    }
+
+    .leaflet-popup-content {
+        width: 210px;
+        max-width: calc(100vw - 65px);
+        max-height: calc(100vh - 100px);
+    }
+
+    .map-empty-message {
+        padding: 15px;
+    }
+
+    .map-empty-message i {
+        font-size: 23px;
+    }
+
+    .map-empty-message h3 {
+        font-size: 13px;
+    }
+
+    .map-empty-message p {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE SANGAT KECIL
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .map-filter-card {
+        padding: 12px;
+    }
+
+    .map-card-header {
+        padding: 11px;
+    }
+
+    .create-form-title-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .map-card-heading h3 {
+        font-size: 12px;
+    }
+
+    .map-card-heading p {
+        font-size: 9px;
+    }
+
+    .map-legend {
+        gap: 8px;
+    }
+
+    .legend-item {
+        font-size: 9px;
+    }
+
+    #map {
+        height: 400px;
+        min-height: 340px;
+    }
+
+    .map-info {
+        width: 130px;
+        padding: 8px 9px;
+    }
+
+    .map-info-row {
+        gap: 8px;
+    }
+
+    .leaflet-popup-content {
+        width: 190px;
+        max-width: calc(100vw - 60px);
+        max-height: calc(100vh - 90px);
+        margin: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE ANIMATION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .map-filter-card,
+    .map-card,
+    .map-empty-message {
+        animation: none !important;
+    }
+
+    .map-filter-card,
+    .map-filter-card .form-control,
+    .map-filter-card .btn-primary,
+    .map-filter-card .btn-reset,
+    .map-card,
+    .create-form-title-icon,
+    .popup-status {
+        transition: none !important;
+    }
+
+    .map-filter-card .btn-primary::before,
+    .map-filter-card .btn-reset::before {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   FILTER DATASET
+   MENYESUAIKAN PERSIS DENGAN INDEX TAGGING
+========================================================= */
+
+/* SELECT ASLI DISEMBUNYIKAN */
+
+#batch_id {
+    display: none;
+}
+
+/* WRAPPER TOM SELECT */
+
+#batch_id + .ts-wrapper {
+    position: relative !important;
+    z-index: auto !important;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* CONTROL DROPDOWN */
+
+#batch_id + .ts-wrapper .ts-control {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 10px 42px 10px 15px !important;
+
+    border: 1px solid #DCE4ED !important;
+    border-radius: 10px !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: none !important;
+
+    color: #34495E;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+/* PANAH DROPDOWN */
+
+#batch_id + .ts-wrapper .ts-control::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    width: 8px;
+    height: 8px;
+
+    margin-top: -6px;
+
+    border-right: 2px solid #64748B;
+    border-bottom: 2px solid #64748B;
+
+    transform: rotate(45deg);
+
+    transition: transform .25s ease;
+
+    pointer-events: none;
+}
+
+/* PANAH SAAT DROPDOWN TERBUKA */
+
+#batch_id + .ts-wrapper.dropdown-active .ts-control::after {
+    margin-top: -2px;
+    transform: rotate(225deg);
+}
+
+/* FOCUS CONTROL */
+
+#batch_id + .ts-wrapper.focus .ts-control,
+#batch_id + .ts-wrapper.dropdown-active .ts-control {
+    border-color: #5785AD !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: 0 0 0 3px rgba(49, 95, 136, .10) !important;
+}
+
+/* ITEM TERPILIH */
+
+#batch_id + .ts-wrapper .ts-control > .item {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #34495E;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INPUT PENCARIAN */
+
+#batch_id + .ts-wrapper .ts-control input {
+    min-width: 30px;
+
+    color: #34495E;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* HILANGKAN CLEAR BUTTON JIKA ADA */
+
+#batch_id + .ts-wrapper .clear-button {
+    display: none !important;
+}
+
+
+/* =========================================================
+   TOM SELECT DATASET - FLOATING DROPDOWN
+   MENGIKUTI INDEX TAGGING
+========================================================= */
+
+body > .ts-dropdown,
+body .ts-dropdown {
+    position: absolute !important;
+
+    z-index: 99999 !important;
+
+    width: auto;
+
+    min-width: 250px;
+
+    margin-top: 7px !important;
+
+    border: 1px solid #DFE7F0 !important;
+    border-radius: 11px !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: 0 12px 28px rgba(16, 40, 68, .18) !important;
+
+    overflow: hidden !important;
+}
+
+/* ISI DROPDOWN */
+
+body .ts-dropdown .ts-dropdown-content {
+    max-height: 300px !important;
+
+    overflow-y: auto !important;
+
+    padding: 6px !important;
+}
+
+/* ITEM DROPDOWN */
+
+body .ts-dropdown .option {
+    display: block;
+
+    padding: 12px 13px !important;
+
+    margin-bottom: 3px;
+
+    border-radius: 8px;
+
+    color: #405873;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+/* HOVER DAN ACTIVE */
+
+body .ts-dropdown .option:hover,
+body .ts-dropdown .option.active {
+    background: #F0F5FA !important;
+
+    color: #17365D !important;
+}
+
+/* ITEM TERPILIH */
+
+body .ts-dropdown .option.selected {
+    background: #E8F0F8 !important;
+
+    color: #17365D !important;
+
+    font-weight: 700;
+}
+
+/* PESAN TIDAK ADA HASIL */
+
+body .ts-dropdown .no-results {
+    padding: 16px;
+
+    color: #8996A6;
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+/* SCROLLBAR DROPDOWN */
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-track {
+    background: #F8FAFC;
+    border-radius: 10px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 10px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+
+/* =========================================================
+   RESPONSIVE DROPDOWN DATASET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #batch_id + .ts-wrapper .ts-control {
+        min-height: 48px;
+    }
+
+    body .ts-dropdown .ts-dropdown-content {
+        max-height: 230px !important;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE DROPDOWN MOBILE KECIL
+========================================================= */
+
+@media (max-width: 380px) {
+
+    body .ts-dropdown {
+        min-width: 220px;
+        max-width: calc(100vw - 30px);
+    }
+
+}

@@ -1,0 +1,66 @@
+
+/* =====================================================
+   TAMBAH USER - CSS KHUSUS HALAMAN
+   Layout utama mengikuti dashboard.css
+   CSS umum mengikuti edit-tagging.css
+===================================================== */
+
+
+/* =====================================================
+   PASSWORD FIELD
+   Khusus halaman Tambah User
+===================================================== */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 30px;
+
+    border: none;
+    background: transparent;
+
+    color: #8491a5;
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: color .25s ease;
+}
+
+.toggle-password:hover {
+    color: #24558a;
+}
+
+
+/* =====================================================
+   RESPONSIVE PASSWORD FIELD
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .password-wrapper input {
+        padding-right: 40px;
+    }
+
+    .toggle-password {
+        right: 9px;
+    }
+
+}

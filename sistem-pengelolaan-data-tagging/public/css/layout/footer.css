@@ -1,0 +1,498 @@
+
+/* =========================================================
+   FOOTER - SISTEM PENGELOLAAN DATA TAGGING
+   DEEP BLUE GRADIENT + ORANGE BPS
+========================================================= */
+
+
+/* =========================================================
+   FOOTER UTAMA
+========================================================= */
+
+.app-footer {
+    position: relative;
+
+    width: calc(100% - 280px);
+    margin-left: 280px;
+
+    padding: 23px 34px;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(242, 140, 40, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #1D3B5A 0%,
+            #244B6B 52%,
+            #315F7B 100%
+        );
+
+    color: #FFFFFF;
+
+    border-top: 3px solid #F28C28;
+
+    box-shadow:
+        0 -4px 18px rgba(23, 54, 93, 0.07);
+
+    z-index: 5;
+
+    transition:
+        width .35s cubic-bezier(.4, 0, .2, 1),
+        margin-left .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+
+/* =========================================================
+   SIDEBAR COLLAPSED
+========================================================= */
+
+body.sidebar-closed .app-footer {
+    width: calc(100% - 76px);
+    margin-left: 76px;
+}
+
+
+/* =========================================================
+   FOOTER CONTAINER
+========================================================= */
+
+.footer-container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   FOOTER BRAND
+========================================================= */
+
+.footer-brand {
+    display: none;
+}
+
+
+/* =========================================================
+   FOOTER INFORMATION
+========================================================= */
+
+.footer-information {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 7px;
+
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   NAMA SISTEM
+========================================================= */
+
+.footer-system {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+    max-width: 100%;
+
+    color: #F0F5FA;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .55px;
+    line-height: 1.5;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   STATUS DOT
+========================================================= */
+
+.footer-status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #69D6A1;
+
+    box-shadow:
+        0 0 0 4px rgba(105, 214, 161, .12);
+
+    animation: footerStatusPulse 2s ease-in-out infinite;
+}
+
+@keyframes footerStatusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(105, 214, 161, .12);
+        opacity: 1;
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(105, 214, 161, .025);
+        opacity: .7;
+    }
+}
+
+
+/* =========================================================
+   HAK CIPTA
+========================================================= */
+
+.footer-copyright {
+    margin: 0;
+
+    color: #D0DFEC;
+
+    font-size: 9px;
+    line-height: 1.6;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   DEKORASI FOOTER - 5 LINGKARAN
+   MENGIKUTI DEKORASI SIDEBAR
+========================================================= */
+
+.footer-decoration {
+    position: absolute;
+    z-index: 1;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    border: none;
+
+    will-change: transform;
+
+    filter: blur(2px);
+}
+
+
+/* =========================================================
+   LINGKARAN 1 - ORANGE
+========================================================= */
+
+.footer-decoration-one {
+    width: 230px;
+    height: 230px;
+
+    top: -135px;
+    right: 15%;
+
+    background: radial-gradient(
+        circle,
+        rgba(242,140,40,0.22) 0%,
+        rgba(242,140,40,0.12) 40%,
+        rgba(242,140,40,0.035) 70%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatOne 10s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LINGKARAN 2 - HIJAU
+========================================================= */
+
+.footer-decoration-two {
+    width: 190px;
+    height: 190px;
+
+    bottom: -115px;
+    left: 18%;
+
+    background: radial-gradient(
+        circle,
+        rgba(76,183,145,0.23) 0%,
+        rgba(76,183,145,0.12) 42%,
+        rgba(76,183,145,0.035) 72%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatTwo 12s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LINGKARAN 3 - BIRU
+========================================================= */
+
+.footer-decoration-three {
+    width: 125px;
+    height: 125px;
+
+    top: 15%;
+    right: 40%;
+
+    background: radial-gradient(
+        circle,
+        rgba(111,190,225,0.25) 0%,
+        rgba(111,190,225,0.13) 45%,
+        rgba(111,190,225,0.035) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatThree 8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LINGKARAN 4 - ORANGE MUDA
+========================================================= */
+
+.footer-decoration-four {
+    width: 100px;
+    height: 100px;
+
+    top: -35px;
+    left: 20%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255,190,110,0.19) 0%,
+        rgba(255,190,110,0.09) 48%,
+        rgba(255,190,110,0.025) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatFour 9s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LINGKARAN 5 - HIJAU MUDA
+========================================================= */
+
+.footer-decoration-five {
+    width: 155px;
+    height: 155px;
+
+    bottom: -85px;
+    right: 5%;
+
+    background: radial-gradient(
+        circle,
+        rgba(105,214,161,0.19) 0%,
+        rgba(105,214,161,0.10) 45%,
+        rgba(105,214,161,0.025) 75%,
+        transparent 100%
+    );
+
+    animation: sidebarCircleFloatFive 11s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   ANIMASI LINGKARAN
+   SAMA PERSIS DENGAN SIDEBAR
+========================================================= */
+
+@keyframes sidebarCircleFloatOne {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(-15px,25px) scale(1.12);
+    }
+}
+
+@keyframes sidebarCircleFloatTwo {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px,-25px) scale(1.1);
+    }
+}
+
+@keyframes sidebarCircleFloatThree {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-22px) scale(1.15);
+    }
+}
+
+@keyframes sidebarCircleFloatFour {
+    0%, 100% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(15px,18px) scale(1.1);
+    }
+}
+
+@keyframes sidebarCircleFloatFive {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(-20px,-18px) scale(1.12);
+    }
+}
+
+
+/* =========================================================
+   BOTTOM LINE
+========================================================= */
+
+.footer-bottom-line {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(242, 140, 40, .8),
+        rgba(255, 255, 255, .55),
+        rgba(111, 190, 225, .65),
+        transparent
+    );
+
+    opacity: .55;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .app-footer {
+        padding: 20px 25px;
+    }
+
+    .footer-copyright {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .app-footer {
+        width: calc(100% - 280px);
+        margin-left: 280px;
+
+        padding: 18px 14px;
+    }
+
+    body.sidebar-closed .app-footer {
+        width: calc(100% - 76px);
+        margin-left: 76px;
+    }
+
+    .footer-container {
+        justify-content: flex-end;
+    }
+
+    .footer-information {
+        width: 100%;
+        max-width: 100%;
+
+        align-items: flex-end;
+
+        gap: 6px;
+    }
+
+    .footer-system {
+        font-size: 9px;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .footer-status-dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .footer-copyright {
+        max-width: 100%;
+
+        font-size: 8px;
+        line-height: 1.6;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .app-footer {
+        padding: 16px 10px;
+    }
+
+    .footer-system {
+        font-size: 8px;
+    }
+
+    .footer-copyright {
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-footer,
+    .app-footer * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

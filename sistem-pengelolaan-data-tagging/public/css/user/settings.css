@@ -1,0 +1,279 @@
+
+/* =====================================================
+   SETTINGS - CSS KHUSUS HALAMAN
+   Desain utama mengikuti edit.css
+===================================================== */
+
+
+/* =====================================================
+   ICON SECTION SETTINGS
+===================================================== */
+
+.form-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    color: #17365D;
+    background: #eaf1fb;
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease,
+        color .35s ease;
+}
+
+.data-section:hover .form-section-icon {
+    transform: rotate(-7deg) scale(1.1);
+
+    color: #ffffff;
+    background: #17365D;
+
+    box-shadow: 0 5px 12px rgba(23, 54, 93, .18);
+}
+
+
+/* =====================================================
+   PASSWORD INFORMATION
+===================================================== */
+
+.data-section .form-status-note {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.data-section > .form-status-note:last-child {
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   PASSWORD WRAPPER
+===================================================== */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    color: #8491a5;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        color .25s ease,
+        background .25s ease,
+        transform .25s ease;
+}
+
+.toggle-password:hover {
+    color: #17365D;
+    background: #eaf1fb;
+}
+
+.toggle-password:active {
+    transform: translateY(-50%) scale(.9);
+}
+
+
+/* =====================================================
+   ALERT NOTIFICATION
+===================================================== */
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 16px;
+    margin-bottom: 18px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    animation: editFadeLeft .5s ease both;
+}
+
+.alert-success {
+    color: #398257;
+    background: #eaf7ef;
+    border: 1px solid #ccebd7;
+}
+
+.alert-error {
+    color: #b94b4b;
+    background: #fff0f0;
+    border: 1px solid #f3d1d1;
+}
+
+
+/* =====================================================
+   TOAST NOTIFICATION
+===================================================== */
+
+.toast-alert {
+    position: relative;
+
+    padding-right: 46px;
+
+    transition:
+        opacity .4s ease,
+        transform .4s ease;
+}
+
+.alert-close {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+    padding: 0;
+
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+    opacity: .7;
+
+    transition:
+        background .2s ease,
+        opacity .2s ease;
+}
+
+.alert-close:hover {
+    background: rgba(0, 0, 0, .07);
+    opacity: 1;
+}
+
+.toast-alert.is-hiding {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .form-section-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .data-section .form-status-note {
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    .password-wrapper input {
+        padding-right: 42px !important;
+    }
+
+    .toggle-password {
+        right: 10px;
+    }
+
+    .toast-alert {
+        padding-right: 42px;
+    }
+
+    .alert-close {
+        right: 9px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE HP SANGAT KECIL
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .form-section-icon {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .alert {
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .toast-alert {
+        padding-right: 39px;
+    }
+
+}
+
+
+/* =====================================================
+   AKSESIBILITAS ANIMASI
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-section-icon,
+    .toggle-password,
+    .alert,
+    .toast-alert,
+    .alert-close {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
