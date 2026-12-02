@@ -523,3 +523,19 @@
                 transition: none !important;
             }
         }
+    
+/* Pesan error validasi */
+.client-field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* Border kolom yang belum diisi */
+.create-form-group input.is-invalid,
+.create-form-group select.is-invalid,
+.create-form-group textarea.is-invalid {
+    border-color: #dc3545 !important;
+}

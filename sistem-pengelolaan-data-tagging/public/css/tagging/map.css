@@ -315,25 +315,21 @@
 /* BUTTON RESET */
 
 .map-filter-card .btn-reset {
-    border: 1px solid #DCE4ED;
+    min-height: 40px;
+    padding: 0 18px;
 
-    color: #536B83;
-    background: #FFFFFF;
-
+    border-radius: 9px;
+    color: #fd832c;
+    background: #ffffff;
+    border: 1px solid #E87525;
     box-shadow: 0 3px 9px rgba(23, 54, 93, .07);
 }
 
 .map-filter-card .btn-reset:hover {
     transform: translateY(-3px);
 
-    color: #FFFFFF;
-
-    background: linear-gradient(
-        110deg,
-        #E87525,
-        #F2A43C
-    );
-
+    color: #ffffff;
+    background: linear-gradient(110deg, #E87525, #F2A43C);
     border-color: #E87525;
 
     box-shadow: 0 7px 16px rgba(242, 140, 40, .23);
@@ -437,7 +433,6 @@
     box-shadow: 0 5px 13px rgba(23, 54, 93, .12);
 }
 
-
 .map-card-heading h3 {
     margin: 0 0 6px;
 
@@ -504,7 +499,6 @@
    AREA PETA LEAFLET
 ========================================================= */
 
-
 #map {
     position: relative;
     z-index: 1;
@@ -515,7 +509,6 @@
 
     background: #E9EEF2;
 }
-
 
 
 /* =========================================================
@@ -604,7 +597,7 @@
     border-bottom: 1px solid #EDF0F4;
 
     font-size: 12px;
-    line-height: 2px solid var(--orange);
+    line-height: 1.5;
 
     transition: background .2s ease;
 }
@@ -826,10 +819,6 @@
    PESAN LOKASI TIDAK DITEMUKAN
 ========================================================= */
 
-/* =========================================================
-   PESAN LOKASI TIDAK DITEMUKAN - TENGAH PETA
-========================================================= */
-
 #map .map-empty-message {
     position: absolute !important;
 
@@ -912,6 +901,7 @@
 
     box-shadow: 0 5px 20px rgba(23, 54, 93, .10);
 }
+
 
 /* =========================================================
    ANIMASI
@@ -1356,6 +1346,286 @@
     .map-filter-card .btn-primary::before,
     .map-filter-card .btn-reset::before {
         display: none;
+    }
+
+}
+
+
+/* =========================================================
+   FILTER DATASET
+   MENYESUAIKAN PERSIS DENGAN INDEX TAGGING
+========================================================= */
+
+/* SELECT ASLI DISEMBUNYIKAN */
+
+#batch_id {
+    display: none;
+}
+
+/* WRAPPER TOM SELECT */
+
+#batch_id + .ts-wrapper {
+    position: relative !important;
+    z-index: auto !important;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* CONTROL DROPDOWN */
+
+#batch_id + .ts-wrapper .ts-control {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 10px 42px 10px 15px !important;
+
+    border: 1px solid #DCE4ED !important;
+    border-radius: 10px !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: none !important;
+
+    color: #34495E;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+/* PANAH DROPDOWN */
+
+#batch_id + .ts-wrapper .ts-control::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    width: 8px;
+    height: 8px;
+
+    margin-top: -6px;
+
+    border-right: 2px solid #64748B;
+    border-bottom: 2px solid #64748B;
+
+    transform: rotate(45deg);
+
+    transition: transform .25s ease;
+
+    pointer-events: none;
+}
+
+/* PANAH SAAT DROPDOWN TERBUKA */
+
+#batch_id + .ts-wrapper.dropdown-active .ts-control::after {
+    margin-top: -2px;
+    transform: rotate(225deg);
+}
+
+/* FOCUS CONTROL */
+
+#batch_id + .ts-wrapper.focus .ts-control,
+#batch_id + .ts-wrapper.dropdown-active .ts-control {
+    border-color: #5785AD !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: 0 0 0 3px rgba(49, 95, 136, .10) !important;
+}
+
+/* ITEM TERPILIH */
+
+#batch_id + .ts-wrapper .ts-control > .item {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #34495E;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INPUT PENCARIAN */
+
+#batch_id + .ts-wrapper .ts-control input {
+    min-width: 30px;
+
+    color: #34495E;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* HILANGKAN CLEAR BUTTON JIKA ADA */
+
+#batch_id + .ts-wrapper .clear-button {
+    display: none !important;
+}
+
+
+/* =========================================================
+   TOM SELECT DATASET - FLOATING DROPDOWN
+   MENGIKUTI INDEX TAGGING
+========================================================= */
+
+body > .ts-dropdown,
+body .ts-dropdown {
+    position: absolute !important;
+
+    z-index: 99999 !important;
+
+    width: auto;
+
+    min-width: 250px;
+
+    margin-top: 7px !important;
+
+    border: 1px solid #DFE7F0 !important;
+    border-radius: 11px !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow: 0 12px 28px rgba(16, 40, 68, .18) !important;
+
+    overflow: hidden !important;
+}
+
+/* ISI DROPDOWN */
+
+body .ts-dropdown .ts-dropdown-content {
+    max-height: 300px !important;
+
+    overflow-y: auto !important;
+
+    padding: 6px !important;
+}
+
+/* ITEM DROPDOWN */
+
+body .ts-dropdown .option {
+    display: block;
+
+    padding: 12px 13px !important;
+
+    margin-bottom: 3px;
+
+    border-radius: 8px;
+
+    color: #405873;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+/* HOVER DAN ACTIVE */
+
+body .ts-dropdown .option:hover,
+body .ts-dropdown .option.active {
+    background: #F0F5FA !important;
+
+    color: #17365D !important;
+}
+
+/* ITEM TERPILIH */
+
+body .ts-dropdown .option.selected {
+    background: #E8F0F8 !important;
+
+    color: #17365D !important;
+
+    font-weight: 700;
+}
+
+/* PESAN TIDAK ADA HASIL */
+
+body .ts-dropdown .no-results {
+    padding: 16px;
+
+    color: #8996A6;
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+/* SCROLLBAR DROPDOWN */
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-track {
+    background: #F8FAFC;
+    border-radius: 10px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 10px;
+}
+
+body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+
+/* =========================================================
+   RESPONSIVE DROPDOWN DATASET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #batch_id + .ts-wrapper .ts-control {
+        min-height: 48px;
+    }
+
+    body .ts-dropdown .ts-dropdown-content {
+        max-height: 230px !important;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE DROPDOWN MOBILE KECIL
+========================================================= */
+
+@media (max-width: 380px) {
+
+    body .ts-dropdown {
+        min-width: 220px;
+        max-width: calc(100vw - 30px);
     }
 
 }

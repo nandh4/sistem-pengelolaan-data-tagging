@@ -3,17 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tagging extends Model
 {
-    /**
-     * Nama tabel yang digunakan model.
-     */
     protected $table = 'taggings';
 
-    /**
-     * Kolom yang boleh diisi secara mass assignment.
-     */
     protected $fillable = [
         'assignment_id',
         'source_file',
@@ -26,10 +22,39 @@ class Tagging extends Model
         'geotag_accuracy',
         'geotag_latitude',
         'geotag_longitude',
+        'assigned_to',
+        'import_batch_id',
+        'created_by',
+        'updated_by',
     ];
 
-        public function getKodeKecamatanAttribute()
+    public function getKodeKecamatanAttribute()
     {
         return substr($this->level_6_full_code, 0, 7);
     }
+
+    public function assignedAdmin(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updater(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function permissions(): HasMany
+    {
+        return $this->hasMany(TaggingPermission::class, 'tagging_id');
+    }
+
+    public function importBatch(): BelongsTo
+{
+    return $this->belongsTo(ImportBatch::class, 'import_batch_id');
+}
 }

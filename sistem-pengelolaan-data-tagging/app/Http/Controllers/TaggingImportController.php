@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 class TaggingImportController extends Controller
 {
     /**
-     * Mencatat aktivitas pada tabel lama.
+     * Mencatat aktivitas pada tabel tagging_activities.
      */
     private function recordActivity($tagging, $activity, $description)
     {
@@ -24,32 +24,30 @@ class TaggingImportController extends Controller
     }
 
     /**
-     * Mencatat aktivitas import pada riwayat terpusat.
+     * Mencatat aktivitas import pada activity_logs.
      */
-    private function recordUnifiedActivity(
-        $filename,
-        $jumlahData,
-        $jumlahLama
-    ) {
-        DB::table('activity_logs')->insert([
-            'actor_id' => auth()->id(),
-            'subject_type' => 'tagging',
-            'subject_id' => null,
-            'activity' => 'import',
-            'description' => 'Import file CSV: ' . $filename .
-                '. Sebanyak ' . $jumlahData .
-                ' data berhasil diimpor. Sebanyak ' .
-                $jumlahLama . ' data lama digantikan.',
-            'changes' => json_encode([
-                'source_file' => $filename,
-                'jumlah_data_diimpor' => $jumlahData,
-                'jumlah_data_lama' => $jumlahLama,
-            ], JSON_UNESCAPED_UNICODE),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-    }
-
+ private function recordUnifiedActivity($filename, $jumlahData, $jumlahLama, $jumlahDilewati, $batchId)
+{
+    DB::table('activity_logs')->insert([
+        'actor_id' => auth()->id(),
+        'subject_type' => 'tagging',
+        'subject_id' => null,
+        'import_batch_id' => $batchId,
+        'activity' => 'import',
+        'description' => 'Import file CSV: ' . $filename . '. Dataset: ' . $filename,
+        'changes' => json_encode([
+            'batch_name' => $filename,
+            'source_file' => $filename,
+            'import_batch_id' => $batchId,
+            'batch_id' => $batchId,
+            'jumlah_data' => $jumlahData,
+            'jumlah_data_lama' => $jumlahLama,
+            'jumlah_dilewati' => $jumlahDilewati,
+        ], JSON_UNESCAPED_UNICODE),
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+}
     /**
      * Menampilkan halaman import CSV.
      */
@@ -59,7 +57,7 @@ class TaggingImportController extends Controller
     }
 
     /**
-     * Mengganti seluruh data tagging berdasarkan CSV terbaru.
+     * Mengimpor CSV sebagai batch baru.
      */
     public function import(Request $request)
     {
@@ -67,8 +65,9 @@ class TaggingImportController extends Controller
             'file' => 'required|file|mimes:csv,txt|max:10240',
         ]);
 
-        $file = $request->file('file');
+        $adminId = auth()->id();
 
+        $file = $request->file('file');
         $namaFile = basename($file->getClientOriginalName());
 
         $handle = fopen($file->getRealPath(), 'r');
@@ -79,7 +78,7 @@ class TaggingImportController extends Controller
             ]);
         }
 
-        // Membaca header.
+        // Membaca header CSV.
         $header = false;
 
         while (($baris = fgetcsv($handle)) !== false) {
@@ -131,6 +130,7 @@ class TaggingImportController extends Controller
         $assignmentIds = [];
         $nomorBaris = 1;
 
+        // Membaca seluruh isi CSV.
         while (($row = fgetcsv($handle)) !== false) {
             $nomorBaris++;
 
@@ -156,6 +156,7 @@ class TaggingImportController extends Controller
                 ]);
             }
 
+            // Mencegah ID ganda dalam satu file CSV.
             if (in_array($assignmentId, $assignmentIds, true)) {
                 fclose($handle);
 
@@ -180,6 +181,7 @@ class TaggingImportController extends Controller
                 'geotag_longitude' => trim($row[9]) ?: null,
             ];
 
+            // Validasi kolom numerik.
             $kolomNumerik = [
                 'geotag_accuracy',
                 'geotag_latitude',
@@ -210,44 +212,97 @@ class TaggingImportController extends Controller
             ]);
         }
 
-        $jumlahLama = Tagging::count();
-        $jumlahBaru = count($dataImport);
+        $jumlahBaris = count($dataImport);
+
+        // Jumlah data admin sebelum import baru.
+        $jumlahLama = Tagging::where('assigned_to', $adminId)->count();
+
+        $jumlahBerhasil = 0;
+        $jumlahDilewati = 0;
 
         DB::transaction(function () use (
             $dataImport,
             $namaFile,
-            $jumlahBaru,
-            $jumlahLama
+            $adminId,
+            $jumlahBaris,
+            $jumlahLama,
+            &$jumlahBerhasil,
+            &$jumlahDilewati
         ) {
-            // Menghapus data tagging sebelumnya.
-            DB::table('taggings')->delete();
 
-            // Memasukkan data CSV terbaru.
+            /*
+             * 1. Mengarsipkan batch aktif sebelumnya
+             * milik admin yang sedang login.
+             */
+            DB::table('import_batches')
+                ->where('user_id', $adminId)
+                ->where('is_active', true)
+                ->update([
+                    'is_active' => false,
+                    'updated_at' => now(),
+                ]);
+
+            /*
+             * 2. Membuat batch import baru
+             * dan menjadikannya batch aktif.
+             */
+          $batchId = DB::table('import_batches')->insertGetId([
+    'user_id' => $adminId,
+    'batch_name' => $namaFile,
+    'source_file' => $namaFile,
+    'total_rows' => $jumlahBaris,
+    'imported_rows' => 0,
+    'skipped_rows' => 0,
+    'is_active' => true,
+    'created_at' => now(),
+    'updated_at' => now(),
+]);
+
+            /*
+             * 3. Memasukkan data ke batch masing-masing.
+             *
+             * Assignment ID yang sama pada batch berbeda
+             * tetap diperbolehkan.
+             */
             foreach ($dataImport as $data) {
+
+                $data['assigned_to'] = $adminId;
+                $data['created_by'] = $adminId;
+                $data['updated_by'] = null;
+                $data['import_batch_id'] = $batchId;
+
                 $tagging = Tagging::create($data);
 
+                // Mencatat riwayat penambahan data.
                 $this->recordActivity(
                     $tagging,
                     'created',
                     'Data tagging ditambahkan melalui import CSV: ' . $namaFile
                 );
+
+                $jumlahBerhasil++;
             }
 
-            // Menghapus penanda file aktif sebelumnya.
-            DB::table('active_imports')->delete();
+            /*
+             * 4. Memperbarui jumlah data dalam batch.
+             */
+            DB::table('import_batches')
+                ->where('id', $batchId)
+                ->update([
+                    'imported_rows' => $jumlahBerhasil,
+                    'skipped_rows' => $jumlahDilewati,
+                    'updated_at' => now(),
+                ]);
 
-            // Menetapkan file CSV terbaru sebagai file aktif.
-            DB::table('active_imports')->insert([
-                'source_file' => $namaFile,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-
-            // Mencatat aktivitas import.
+            /*
+             * 5. Mencatat aktivitas import.
+             */
             $this->recordUnifiedActivity(
                 $namaFile,
-                $jumlahBaru,
-                $jumlahLama
+                $jumlahBerhasil,
+                $jumlahLama,
+                $jumlahDilewati,
+                $batchId
             );
         });
 
@@ -255,7 +310,7 @@ class TaggingImportController extends Controller
             ->route('tagging.import')
             ->with(
                 'success',
-                "$jumlahBaru data tagging berhasil diimport dari file $namaFile"
+                "$jumlahBerhasil data berhasil diimport sebagai dataset baru, file sebelumnya otomatis menjadi arsip"
             );
     }
 }

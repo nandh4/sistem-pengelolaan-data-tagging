@@ -14,41 +14,47 @@
 
 .sidebar {
     width: 280px;
-    height: auto;
-    min-height: 100%;
-    position: absolute;
+    height: 100vh;
+    min-height: 100vh;
+
+    position: fixed;
     top: 0;
-    bottom: 0;
     left: 0;
-    border-right: 3px solid #F28C28;
 
     display: flex;
     flex-direction: column;
 
-    padding: 22px 16px;
+    padding: 15px 14px;
+
+    border-right: 3px solid #F28C28;
 
     background:
         radial-gradient(
             circle at 15% 10%,
-            rgba(242, 140, 40, 0.12),
-            transparent 32%
+            rgba(242, 140, 40, 0.13),
+            transparent 34%
         ),
         linear-gradient(
-            155deg,
-            #102844 0%,
-            #17365D 45%,
-            #244B73 100%
+            145deg,
+            #1D3B5A 0%,
+            #244B6B 52%,
+            #315F7B 100%
         );
 
     color: #FFFFFF;
 
-    box-shadow: 5px 0 28px rgba(16, 40, 68, 0.18);
+    box-shadow:
+        5px 0 28px rgba(23, 54, 93, 0.16),
+        2px 0 8px rgba(23, 54, 93, 0.06);
 
     z-index: 1100;
     isolation: isolate;
 
     overflow-x: hidden;
     overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.27) transparent;
 
     transition:
         width 0.4s cubic-bezier(.4,0,.2,1),
@@ -66,12 +72,12 @@
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.27);
     border-radius: 10px;
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover {
-    background: rgba(242,140,40,0.7);
+    background: rgba(242,140,40,0.80);
 }
 
 /* =========================================================
@@ -91,8 +97,7 @@
 }
 
 /* =========================================================
-   DEKORASI SIDEBAR
-   BENTUK DAN EFEK DISESUAIKAN DENGAN DASHBOARD
+   DEKORASI LINGKARAN
 ========================================================= */
 
 .sidebar-decoration {
@@ -103,9 +108,9 @@
     pointer-events: none;
 
     border: none;
-    will-change: transform;
-
     filter: blur(2px);
+
+    will-change: transform;
 }
 
 /* LINGKARAN 1 - ORANGE */
@@ -119,9 +124,9 @@
 
     background: radial-gradient(
         circle,
-        rgba(242,140,40,0.22) 0%,
-        rgba(242,140,40,0.12) 40%,
-        rgba(242,140,40,0.035) 70%,
+        rgba(242,140,40,0.24) 0%,
+        rgba(242,140,40,0.12) 42%,
+        rgba(242,140,40,0.035) 72%,
         transparent 100%
     );
 
@@ -139,9 +144,9 @@
 
     background: radial-gradient(
         circle,
-        rgba(38,150,111,0.23) 0%,
-        rgba(38,150,111,0.12) 42%,
-        rgba(38,150,111,0.035) 72%,
+        rgba(76,183,145,0.23) 0%,
+        rgba(76,183,145,0.11) 42%,
+        rgba(76,183,145,0.035) 72%,
         transparent 100%
     );
 
@@ -159,9 +164,9 @@
 
     background: radial-gradient(
         circle,
-        rgba(39,133,199,0.25) 0%,
-        rgba(39,133,199,0.13) 45%,
-        rgba(39,133,199,0.035) 75%,
+        rgba(111,190,225,0.25) 0%,
+        rgba(111,190,225,0.12) 45%,
+        rgba(111,190,225,0.035) 75%,
         transparent 100%
     );
 
@@ -179,9 +184,9 @@
 
     background: radial-gradient(
         circle,
-        rgba(246,184,75,0.19) 0%,
-        rgba(246,184,75,0.09) 48%,
-        rgba(246,184,75,0.025) 75%,
+        rgba(255,190,110,0.20) 0%,
+        rgba(255,190,110,0.09) 48%,
+        rgba(255,190,110,0.025) 75%,
         transparent 100%
     );
 
@@ -199,7 +204,7 @@
 
     background: radial-gradient(
         circle,
-        rgba(105,214,161,0.19) 0%,
+        rgba(105,214,161,0.20) 0%,
         rgba(105,214,161,0.10) 45%,
         rgba(105,214,161,0.025) 75%,
         transparent 100%
@@ -263,7 +268,7 @@
 }
 
 /* =========================================================
-   POLA GRID DEKORATIF
+   GRID DAN CAHAYA DEKORATIF
 ========================================================= */
 
 .sidebar::before {
@@ -272,24 +277,22 @@
     position: absolute;
     z-index: -1;
 
-    top: 0;
-    right: 0;
+    inset: 0;
 
     width: 100%;
     height: 100%;
 
     pointer-events: none;
-
-    opacity: 0.12;
+    opacity: 0.09;
 
     background-image:
         linear-gradient(
-            rgba(255,255,255,0.12) 1px,
+            rgba(255,255,255,0.15) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(255,255,255,0.12) 1px,
+            rgba(255,255,255,0.15) 1px,
             transparent 1px
         );
 
@@ -301,8 +304,6 @@
         transparent 75%
     );
 }
-
-/* CAHAYA DEKORATIF */
 
 .sidebar::after {
     content: "";
@@ -318,7 +319,7 @@
 
     border-radius: 50%;
 
-    background: rgba(242,140,40,0.07);
+    background: rgba(242,140,40,0.085);
     filter: blur(45px);
 
     pointer-events: none;
@@ -350,14 +351,14 @@
     flex-direction: column;
     align-items: center;
 
-    margin-bottom: 35px;
-    padding-top: 40px;
+    margin-bottom: 22px;
+    padding-top: 38px;
 
     flex-shrink: 0;
 }
 
 /* =========================================================
-   TOMBOL COLLAPSE
+   TOMBOL HAMBURGER
 ========================================================= */
 
 .sidebar-toggle {
@@ -365,21 +366,21 @@
     top: 0;
     right: 0;
 
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.24);
     border-radius: 11px;
 
-    background: rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.12);
     backdrop-filter: blur(8px);
 
     color: #FFFFFF;
-    font-size: 17px;
+    font-size: 16px;
 
     cursor: pointer;
 
@@ -392,27 +393,23 @@
 .sidebar-toggle:hover {
     background: #F28C28;
     border-color: #F28C28;
-    box-shadow: 0 5px 16px rgba(242,140,40,0.28);
+
+    box-shadow:
+        0 5px 17px rgba(242,140,40,0.30);
 }
 
 .sidebar-toggle:active {
     transform: none;
 }
 
-.sidebar-toggle i {
-    transition: color 0.3s ease;
-}
-
-/* =========================================================
-   TOMBOL HAMBURGER MOBILE
-========================================================= */
+/* TOMBOL MOBILE */
 
 .mobile-sidebar-toggle {
     display: none;
 }
 
 /* =========================================================
-   BRAND
+   BRAND DAN LOGO
 ========================================================= */
 
 .sidebar-brand {
@@ -424,26 +421,24 @@
     justify-content: center;
 
     text-align: center;
-    gap: 12px;
+    gap: 10px;
 
     transition: all 0.35s ease;
 }
 
-/* LOGO */
-
 .brand-icon {
-    width: 72px;
-    height: 72px;
+    width: 62px;
+    height: 62px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 7px;
+    padding: 6px;
 
     background: #FFFFFF;
     border: 2px solid rgba(255,255,255,0.75);
-    border-radius: 19px;
+    border-radius: 17px;
 
     box-shadow:
         0 7px 20px rgba(0,0,0,0.17),
@@ -459,6 +454,7 @@
 .brand-icon img {
     width: 180%;
     height: 180%;
+
     object-fit: contain;
     display: block;
 }
@@ -494,24 +490,24 @@
 .brand-text h2 {
     margin: 0;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 850;
-    letter-spacing: 0.8px;
-    line-height: 1.5;
+    letter-spacing: 0.7px;
+    line-height: 1.4;
 
     white-space: nowrap;
     color: #FFFFFF;
 
-    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    text-shadow: 0 2px 9px rgba(10,30,50,0.20);
 }
 
 .brand-text p {
-    margin: 7px 0 0;
+    margin: 5px 0 0;
 
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 10px;
+    line-height: 1.45;
 
-    color: #D8E7F5;
+    color: #E0ECF5;
     letter-spacing: 0.2px;
 }
 
@@ -535,17 +531,19 @@
     position: relative;
     z-index: 2;
 
-    margin-bottom: 13px;
+    margin-bottom: 9px;
     padding-left: 10px;
 
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
 
     text-transform: uppercase;
     letter-spacing: 1.5px;
 
-    color: #BBD0E5;
+    color: #D1E0ED;
     white-space: nowrap;
+
+    flex-shrink: 0;
 }
 
 .menu-title span {
@@ -561,7 +559,9 @@
     height: 2px;
 
     border-radius: 5px;
+
     background: #F28C28;
+    box-shadow: 0 0 8px rgba(242,140,40,0.35);
 }
 
 /* =========================================================
@@ -574,7 +574,8 @@
 
     display: flex;
     flex-direction: column;
-    gap: 8px;
+
+    gap: 5px;
 
     flex-shrink: 0;
 }
@@ -584,17 +585,18 @@
 
     display: flex;
     align-items: center;
-    gap: 13px;
 
-    padding: 13px 14px;
+    gap: 11px;
+
+    padding: 10px 12px;
 
     border: 1px solid transparent;
     border-radius: 12px;
 
-    color: #EAF2FA;
+    color: #EDF4FA;
     text-decoration: none;
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
 
     white-space: nowrap;
@@ -611,6 +613,8 @@
         box-shadow 0.3s ease,
         transform 0.3s ease;
 }
+
+/* ANIMASI MENU */
 
 .sidebar-menu a:nth-child(1) {
     animation-delay: 0.12s;
@@ -632,6 +636,10 @@
     animation-delay: 0.40s;
 }
 
+.sidebar-menu a:nth-child(6) {
+    animation-delay: 0.47s;
+}
+
 @keyframes menuAppear {
     from {
         opacity: 0;
@@ -644,9 +652,7 @@
     }
 }
 
-/* =========================================================
-   GARIS MENU AKTIF
-========================================================= */
+/* GARIS MENU AKTIF */
 
 .sidebar-menu a::before {
     content: "";
@@ -658,7 +664,7 @@
     width: 4px;
     height: 60%;
 
-    background: #F28C28;
+    background: #FFB45C;
     border-radius: 0 5px 5px 0;
 
     transform: scaleY(0);
@@ -667,45 +673,42 @@
     transition: transform 0.3s ease;
 }
 
-/* =========================================================
-   HOVER MENU
-========================================================= */
+/* HOVER MENU */
 
 .sidebar-menu a:hover {
-    background: rgba(255,255,255,0.105);
-    border-color: rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.14);
 
     color: #FFFFFF;
 
     transform: translateX(5px);
 
-    box-shadow: 0 5px 14px rgba(0,0,0,0.09);
+    box-shadow:
+        0 5px 15px rgba(12,35,55,0.12);
 }
 
 .sidebar-menu a:hover .menu-icon {
-    color: #F6B84B;
+    color: #FFC16B;
     transform: scale(1.16) rotate(-5deg);
 }
 
-/* =========================================================
-   MENU AKTIF
-========================================================= */
+/* MENU AKTIF */
 
 .sidebar-menu a.active {
     background: linear-gradient(
         110deg,
-        rgba(242,140,40,0.24),
+        rgba(242,140,40,0.30),
         rgba(255,255,255,0.13)
     );
 
-    border-color: rgba(242,140,40,0.35);
+    border-color: rgba(255,177,91,0.40);
 
     color: #FFFFFF;
     font-weight: 700;
 
     box-shadow:
-        0 5px 15px rgba(0,0,0,0.12),
-        inset 0 0 15px rgba(255,255,255,0.025);
+        0 5px 16px rgba(12,35,55,0.15),
+        inset 0 0 15px rgba(255,255,255,0.035);
 }
 
 .sidebar-menu a.active::before {
@@ -713,12 +716,10 @@
 }
 
 .sidebar-menu a.active .menu-icon {
-    color: #F6B84B;
+    color: #FFC16B;
 }
 
-/* =========================================================
-   ICON MENU
-========================================================= */
+/* ICON MENU */
 
 .menu-icon {
     width: 23px;
@@ -728,8 +729,8 @@
     align-items: center;
     justify-content: center;
 
-    font-size: 17px;
-    color: #C9D9E9;
+    font-size: 16px;
+    color: #C9DCEB;
 
     transition:
         transform 0.35s ease,
@@ -742,11 +743,12 @@
 
 body.sidebar-closed .sidebar {
     width: 76px;
-    padding: 20px 10px;
+    padding: 15px 10px;
 }
 
 body.sidebar-closed .sidebar-header {
-    padding-top: 48px;
+    padding-top: 43px;
+    margin-bottom: 22px;
     align-items: center;
 }
 
@@ -759,8 +761,8 @@ body.sidebar-closed .sidebar-brand {
 }
 
 body.sidebar-closed .brand-icon {
-    width: 43px;
-    height: 43px;
+    width: 42px;
+    height: 42px;
     padding: 5px;
     border-radius: 12px;
 }
@@ -774,20 +776,16 @@ body.sidebar-closed .menu-title {
 }
 
 body.sidebar-closed .sidebar-menu {
-    gap: 9px;
+    gap: 7px;
 }
 
 body.sidebar-closed .sidebar-menu a {
     justify-content: center;
-    padding: 13px 5px;
+    padding: 11px 5px;
 }
 
 body.sidebar-closed .sidebar-menu a span:not(.menu-icon) {
     display: none;
-}
-
-body.sidebar-closed .sidebar-menu a::before {
-    display: block;
 }
 
 body.sidebar-closed .menu-icon {
@@ -795,19 +793,18 @@ body.sidebar-closed .menu-icon {
     font-size: 19px;
 }
 
-/* MENU AKTIF SAAT SIDEBAR TERTUTUP */
+/* MENU AKTIF SAAT COLLAPSED */
 
 body.sidebar-closed .sidebar-menu a.active {
     background: linear-gradient(
         145deg,
-        rgba(242,140,40,0.28),
-        rgba(255,255,255,0.12)
+        rgba(242,140,40,0.32),
+        rgba(255,255,255,0.14)
     );
 
-    color: #FFFFFF;
-    font-weight: 700;
+    border-color: rgba(255,177,91,0.38);
 
-    border-color: rgba(242,140,40,0.3);
+    color: #FFFFFF;
 
     box-shadow: 0 4px 12px rgba(0,0,0,0.10);
 }
@@ -818,8 +815,13 @@ body.sidebar-closed .sidebar-menu a.active::before {
 }
 
 /* =========================================================
-   MAIN CONTENT
+   KONTEN UTAMA
 ========================================================= */
+
+html,
+body {
+    position: relative;
+}
 
 .main-content {
     width: calc(100% - 280px);
@@ -848,6 +850,11 @@ body.sidebar-closed .main-content {
         display: none !important;
     }
 
+    .sidebar {
+        height: 100vh;
+        min-height: 1000vh;
+    }
+
     body:not(.sidebar-closed) .sidebar {
         width: 280px;
         transform: translateX(0);
@@ -855,7 +862,7 @@ body.sidebar-closed .main-content {
 
     body.sidebar-closed .sidebar {
         width: 76px;
-        padding: 20px 10px;
+        padding: 15px 10px;
         transform: translateX(0);
     }
 
@@ -900,15 +907,6 @@ body.sidebar-closed .main-content {
 }
 
 /* =========================================================
-   BODY SEBAGAI ACUAN TINGGI SIDEBAR
-========================================================= */
-
-html,
-body {
-    position: relative;
-}
-
-/* =========================================================
    FOCUS KEYBOARD
 ========================================================= */
 
@@ -919,7 +917,7 @@ body {
 }
 
 /* =========================================================
-   TRANSISI IKON DAN MENU
+   AKTIVITAS MENU
 ========================================================= */
 
 .sidebar-menu a:active {
@@ -939,225 +937,4 @@ body {
         animation: none !important;
         transition: none !important;
     }
-}
-
-
-/* =========================================================
-   SIDEBAR - PENYESUAIAN WARNA BARU
-   DEEP BLUE GRADIENT + ORANGE BPS
-   ========================================================= */
-
-/* SIDEBAR UTAMA */
-
-.sidebar {
-    background:
-        radial-gradient(
-            circle at 15% 10%,
-            rgba(242, 140, 40, 0.13),
-            transparent 34%
-        ),
-        linear-gradient(
-            145deg,
-            #1D3B5A 0%,
-            #244B6B 52%,
-            #315F7B 100%
-        );
-
-    box-shadow:
-        5px 0 28px rgba(23, 54, 93, 0.16),
-        2px 0 8px rgba(23, 54, 93, 0.06);
-}
-
-/* DEKORASI ORANGE */
-
-.sidebar-decoration-one {
-    background: radial-gradient(
-        circle,
-        rgba(242, 140, 40, 0.24) 0%,
-        rgba(242, 140, 40, 0.12) 42%,
-        rgba(242, 140, 40, 0.035) 72%,
-        transparent 100%
-    );
-}
-
-/* DEKORASI HIJAU */
-
-.sidebar-decoration-two {
-    background: radial-gradient(
-        circle,
-        rgba(76, 183, 145, 0.23) 0%,
-        rgba(76, 183, 145, 0.11) 42%,
-        rgba(76, 183, 145, 0.035) 72%,
-        transparent 100%
-    );
-}
-
-/* DEKORASI BIRU */
-
-.sidebar-decoration-three {
-    background: radial-gradient(
-        circle,
-        rgba(111, 190, 225, 0.25) 0%,
-        rgba(111, 190, 225, 0.12) 45%,
-        rgba(111, 190, 225, 0.035) 75%,
-        transparent 100%
-    );
-}
-
-/* DEKORASI ORANGE MUDA */
-
-.sidebar-decoration-four {
-    background: radial-gradient(
-        circle,
-        rgba(255, 190, 110, 0.20) 0%,
-        rgba(255, 190, 110, 0.09) 48%,
-        rgba(255, 190, 110, 0.025) 75%,
-        transparent 100%
-    );
-}
-
-/* DEKORASI HIJAU MUDA */
-
-.sidebar-decoration-five {
-    background: radial-gradient(
-        circle,
-        rgba(105, 214, 161, 0.20) 0%,
-        rgba(105, 214, 161, 0.10) 45%,
-        rgba(105, 214, 161, 0.025) 75%,
-        transparent 100%
-    );
-}
-
-/* GRID SIDEBAR */
-
-.sidebar::before {
-    opacity: 0.09;
-
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,0.15) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,0.15) 1px,
-            transparent 1px
-        );
-}
-
-/* CAHAYA DEKORATIF */
-
-.sidebar::after {
-    background: rgba(242, 140, 40, 0.085);
-}
-
-/* TOMBOL HAMBURGER */
-
-.sidebar-toggle {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.24);
-}
-
-.sidebar-toggle:hover {
-    background: #F28C28;
-    border-color: #F28C28;
-
-    box-shadow:
-        0 5px 17px rgba(242,140,40,0.30);
-}
-
-/* TEKS BRAND */
-
-.brand-text h2 {
-    color: #FFFFFF;
-    text-shadow: 0 2px 9px rgba(10,30,50,0.20);
-}
-
-.brand-text p {
-    color: #E0ECF5;
-}
-
-/* JUDUL MENU */
-
-.menu-title {
-    color: #D1E0ED;
-}
-
-.menu-title span::before {
-    background: #F28C28;
-    box-shadow: 0 0 8px rgba(242,140,40,0.35);
-}
-
-/* MENU SIDEBAR */
-
-.sidebar-menu a {
-    color: #EDF4FA;
-}
-
-.menu-icon {
-    color: #C9DCEB;
-}
-
-/* HOVER MENU */
-
-.sidebar-menu a:hover {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.14);
-
-    color: #FFFFFF;
-
-    box-shadow:
-        0 5px 15px rgba(12,35,55,0.12);
-}
-
-.sidebar-menu a:hover .menu-icon {
-    color: #FFC16B;
-}
-
-/* MENU AKTIF */
-
-.sidebar-menu a.active {
-    background: linear-gradient(
-        110deg,
-        rgba(242,140,40,0.30),
-        rgba(255,255,255,0.13)
-    );
-
-    border-color: rgba(255,177,91,0.40);
-
-    color: #FFFFFF;
-
-    box-shadow:
-        0 5px 16px rgba(12,35,55,0.15),
-        inset 0 0 15px rgba(255,255,255,0.035);
-}
-
-.sidebar-menu a.active::before {
-    background: #FFB45C;
-}
-
-.sidebar-menu a.active .menu-icon {
-    color: #FFC16B;
-}
-
-/* MENU AKTIF SAAT SIDEBAR COLLAPSED */
-
-body.sidebar-closed .sidebar-menu a.active {
-    background: linear-gradient(
-        145deg,
-        rgba(242,140,40,0.32),
-        rgba(255,255,255,0.14)
-    );
-
-    border-color: rgba(255,177,91,0.38);
-}
-
-/* SCROLLBAR */
-
-.sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.27);
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover {
-    background: rgba(242,140,40,0.80);
 }

@@ -46,10 +46,14 @@
                     </span>
 
                     <span class="update-date">
-                        @if($lastUpdated)
+                                           @if($lastUpdated)
+                            @php
+                                \Carbon\Carbon::setLocale('id');
+                            @endphp
+
                             {{ \Carbon\Carbon::parse($lastUpdated)
                                 ->setTimezone('Asia/Jakarta')
-                                ->format('d F Y, H.i') }} WIB
+                                ->translatedFormat('d F Y, H.i') }} WIB
                         @else
                             Belum tersedia
                         @endif
@@ -207,7 +211,7 @@
                                 name="search"
                                 class="form-control"
                                 value="{{ request('search') }}"
-                                placeholder="Nama lengkap atau username..."
+                                placeholder="Nama pengguna atau username..."
                             >
                         </div>
                     </div>
@@ -300,7 +304,7 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
-                                <th>Nama Lengkap</th>
+                                <th>Nama Pengguna</th>
                                 <th>Username</th>
                                 <th>Role</th>
                                 <th>Tanggal Dibuat</th>
@@ -440,9 +444,7 @@
 
                                             <h3>User Tidak Ditemukan</h3>
 
-                                            <p>
-                                                Tidak ada data yang sesuai dengan pencarian atau filter yang dipilih
-                                            </p>
+                                            
 
                                         </div>
 

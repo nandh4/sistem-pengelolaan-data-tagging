@@ -57,8 +57,8 @@
     flex-wrap: wrap;
     gap: 15px;
 
-    margin-bottom: 25px;
-    padding-bottom: 20px;
+    
+    padding-bottom: 18px;
 
     border-bottom: 1px solid var(--edit-border);
 }
@@ -533,7 +533,7 @@
 }
 
 .create-button:active {
-    transform: scale(.97);
+    transform: scale(.95);
 }
 
 /* =====================================================
@@ -542,21 +542,23 @@
 ===================================================== */
 
 .create-back {
-    color: #596579;
+    color: #fd832c;
     background: #ffffff;
-    border-color: #dce3ed;
+    border: 1px solid#E87525;
+    box-shadow: 0 3px 9px rgba(23, 54, 93, .07);
+
 }
 
 .create-back:hover {
     color: #ffffff;
-    background: linear-gradient(
-        135deg,
-        #e87525,
-        #f28c28
-    );
+   background: linear-gradient(110deg, #E87525, #F2A43C);
+    border-color: #E87525;
 
-    border-color: #e87525;
-    box-shadow: 0 6px 15px rgba(232, 117, 37, .22);
+    box-shadow: 0 7px 16px rgba(242, 140, 40, .23);
+}
+
+.create-back:active {
+    transform: scale(.95);
 }
 
 /* =====================================================
@@ -1087,4 +1089,19 @@
     .form-status-note {
         transition: none !important;
     }
+}
+
+/* ERROR VALIDASI JAVASCRIPT */
+.client-field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.create-form-group input.is-invalid,
+.create-form-group select.is-invalid,
+.create-form-group textarea.is-invalid {
+    border: 1px solid #dc3545 !important;
 }

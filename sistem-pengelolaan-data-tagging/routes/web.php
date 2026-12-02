@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\TaggingPermissionController;
 
 // ==========================================
 // LOGIN DAN LOGOUT
@@ -56,7 +57,8 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
     // EXPORT DATA
     Route::get('/tagging/export', [TaggingController::class, 'export'])
         ->name('tagging.export');
-});
+
+
 
 // ==========================================
 // KHUSUS ADMIN
@@ -64,6 +66,42 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
+
+// ==========================================
+// IZIN AKSES FILE CSV / IMPORT BATCH
+// ==========================================
+
+Route::post('/import-batches/manual', [
+    TaggingController::class,
+    'storeManualBatch'
+])->name('tagging.batches.manual');
+
+Route::get('/import-batches/{batch}/permissions', [
+    TaggingPermissionController::class,
+    'index'
+])->name('tagging.permissions');
+
+Route::post('/import-batches/{batch}/permissions', [
+    TaggingPermissionController::class,
+    'store'
+])->name('tagging.permissions.store');
+
+Route::delete('/import-batches/{batch}/permissions/{permission}', [
+    TaggingPermissionController::class,
+    'destroy'
+])->name('tagging.permissions.destroy');
+
+});
+
+// CEK ASSIGNMENT ID TANPA REFRESH
+Route::post('/tagging/check-assignment-id', [
+    TaggingController::class,
+    'checkAssignmentId'
+])->name('tagging.checkAssignmentId');
+
+// TAMBAH DATA TAGGING
+Route::get('/tagging/create', [TaggingController::class, 'create'])
+    ->name('tagging.create');
     // TAMBAH DATA TAGGING
     Route::get('/tagging/create', [TaggingController::class, 'create'])
         ->name('tagging.create');

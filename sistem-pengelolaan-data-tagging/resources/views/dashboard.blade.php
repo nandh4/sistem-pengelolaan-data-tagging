@@ -51,10 +51,14 @@
                     </span>
 
                     <span class="update-date">
-                        @if($lastUpdated)
+                                                 @if($lastUpdated)
+                            @php
+                                \Carbon\Carbon::setLocale('id');
+                            @endphp
+
                             {{ \Carbon\Carbon::parse($lastUpdated)
                                 ->setTimezone('Asia/Jakarta')
-                                ->format('d F Y, H.i') }} WIB
+                                ->translatedFormat('d F Y, H.i') }} WIB
                         @else
                             Belum tersedia
                         @endif

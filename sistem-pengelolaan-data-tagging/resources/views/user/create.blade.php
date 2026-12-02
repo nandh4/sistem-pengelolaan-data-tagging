@@ -240,7 +240,7 @@
                             <div class="create-form-group full-width">
 
                                 <label for="name">
-                                    Nama Lengkap
+                                    Nama Pengguna
                                     <span class="required">*</span>
                                 </label>
 
@@ -249,7 +249,7 @@
                                     id="name"
                                     name="name"
                                     value="{{ old('name') }}"
-                                    placeholder="Masukkan nama lengkap"
+                                    placeholder="Masukkan nama pengguna"
                                     maxlength="255"
                                     autocomplete="name"
                                     required
@@ -405,7 +405,7 @@
                             <span>
                                 <strong>Informasi role:</strong>
                                 Admin memiliki akses untuk mengelola sistem dan user,
-                                sedangkan Operator menggunakan sistem untuk melakukan
+                                sedangkan operator menggunakan sistem untuk melakukan
                                 pengelolaan data tagging sesuai hak aksesnya
                             </span>
 

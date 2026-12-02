@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -171,37 +170,13 @@
 
                 </div>
 
-                {{-- ERROR VALIDATION --}}
-                @if ($errors->any())
-
-                    <div class="create-error">
-
-                        <div class="create-error-icon">
-                            <i class="fas fa-exclamation-circle"></i>
-                        </div>
-
-                        <div class="create-error-content">
-
-                            <strong>
-                                Terdapat kesalahan pada pengisian data
-                            </strong>
-
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-                @endif
-
+         
                 {{-- FORM --}}
-                <form action="{{ route('tagging.store') }}"
-                    method="POST"
-                    id="taggingForm">
+              <form action="{{ route('tagging.store') }}"
+    method="POST"
+    id="taggingForm"
+    data-check-url="{{ route('tagging.checkAssignmentId') }}"
+    novalidate>
 
                     @csrf
 
@@ -566,129 +541,337 @@
     {{-- FOOTER --}}
     @include('layouts.footer')
 
-    {{-- JAVASCRIPT --}}
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
+ {{-- JAVASCRIPT --}}
+ <script>
 
-            /* =====================================
-               DROPDOWN PROFILE
-            ===================================== */
+document.addEventListener('DOMContentLoaded', function () {
 
-            const profileToggle = document.getElementById('profileToggle');
-            const userDropdown = document.getElementById('userDropdown');
+    /* =====================================
+       DROPDOWN PROFILE
+    ===================================== */
 
-            if (profileToggle && userDropdown) {
+    const profileToggle = document.getElementById('profileToggle');
+    const userDropdown = document.getElementById('userDropdown');
 
-                profileToggle.addEventListener('click', function (event) {
+    if (profileToggle && userDropdown) {
 
-                    event.stopPropagation();
+        profileToggle.addEventListener('click', function (event) {
+            event.stopPropagation();
 
-                    const isOpen = userDropdown.classList.toggle('show');
+            const isOpen = userDropdown.classList.toggle('show');
 
-                    profileToggle.setAttribute(
-                        'aria-expanded',
-                        isOpen ? 'true' : 'false'
-                    );
+            profileToggle.setAttribute(
+                'aria-expanded',
+                isOpen ? 'true' : 'false'
+            );
+        });
 
-                });
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('#userProfile')) {
+                userDropdown.classList.remove('show');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
 
-                document.addEventListener('click', function (event) {
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                userDropdown.classList.remove('show');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
 
-                    if (!event.target.closest('#userProfile')) {
 
-                        userDropdown.classList.remove('show');
+    /* =====================================
+       VALIDASI FORM TAMBAH DATA
+    ===================================== */
 
-                        profileToggle.setAttribute('aria-expanded', 'false');
+    const form = document.getElementById('taggingForm');
+    const submitButton = document.getElementById('saveButton');
+    const assignmentField = document.getElementById('assignment_id');
 
-                    }
+    if (!form || !submitButton || !assignmentField) {
+        return;
+    }
 
-                });
+    const requiredFields = form.querySelectorAll(
+        'input[required], select[required], textarea[required]'
+    );
 
-                document.addEventListener('keydown', function (event) {
+    const originalButtonHTML = submitButton.innerHTML;
 
-                    if (event.key === 'Escape') {
+    let isSubmitting = false;
 
-                        userDropdown.classList.remove('show');
 
-                        profileToggle.setAttribute('aria-expanded', 'false');
+    /* =====================================
+       MENAMPILKAN PESAN ERROR
+    ===================================== */
 
-                    }
+    function showError(field, message) {
 
-                });
+        field.classList.add('is-invalid');
+
+        const fieldGroup = field.closest('.create-form-group');
+
+        let error = fieldGroup.querySelector('.client-field-error');
+
+        if (!error) {
+            error = document.createElement('span');
+            error.className = 'client-field-error';
+
+            field.insertAdjacentElement('afterend', error);
+        }
+
+        error.textContent = message;
+    }
+
+
+    /* =====================================
+       MENGHAPUS PESAN ERROR
+    ===================================== */
+
+    function clearError(field) {
+
+        const fieldGroup = field.closest('.create-form-group');
+
+        const error = fieldGroup.querySelector('.client-field-error');
+
+        if (error) {
+            error.remove();
+        }
+
+        if (field.checkValidity()) {
+            field.classList.remove('is-invalid');
+        }
+    }
+
+
+    /* =====================================
+       SCROLL KE KOLOM ERROR
+    ===================================== */
+
+    function focusError(field) {
+
+        field.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+        setTimeout(function () {
+            field.focus({
+                preventScroll: true
+            });
+        }, 400);
+    }
+
+
+    /* =====================================
+       ERROR VALIDASI DARI LARAVEL
+    ===================================== */
+
+    const serverErrors = form.querySelectorAll('.field-error');
+
+    serverErrors.forEach(function (errorElement) {
+
+        const fieldGroup = errorElement.closest('.create-form-group');
+
+        if (!fieldGroup) return;
+
+        const field = fieldGroup.querySelector(
+            'input, select, textarea'
+        );
+
+        if (field) {
+            field.classList.add('is-invalid');
+        }
+    });
+
+    if (serverErrors.length > 0) {
+
+        const fieldGroup = serverErrors[0].closest('.create-form-group');
+
+        if (fieldGroup) {
+
+            const field = fieldGroup.querySelector(
+                'input, select, textarea'
+            );
+
+            if (field) {
+                focusError(field);
+            }
+        }
+    }
+
+
+    /* =====================================
+       HAPUS ERROR SAAT INPUT BERUBAH
+    ===================================== */
+
+    requiredFields.forEach(function (field) {
+
+        field.addEventListener('input', function () {
+            clearError(field);
+        });
+
+        field.addEventListener('change', function () {
+            clearError(field);
+        });
+
+    });
+
+
+    /* =====================================
+       CEK ASSIGNMENT ID KE DATABASE
+       TANPA REFRESH
+    ===================================== */
+
+    async function checkAssignmentId() {
+
+        const response = await fetch(form.dataset.checkUrl, {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': form.querySelector(
+                    'input[name="_token"]'
+                ).value
+            },
+
+            body: JSON.stringify({
+
+                assignment_id: assignmentField.value.trim()
+
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error('Gagal memeriksa Assignment ID');
+        }
+
+        return await response.json();
+    }
+
+
+    /* =====================================
+       VALIDASI SAAT FORM DIKIRIM
+    ===================================== */
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        let firstInvalid = null;
+
+
+        /* VALIDASI KOLOM WAJIB */
+
+        requiredFields.forEach(function (field) {
+
+            const isEmpty = field.value.trim() === '';
+            const isInvalid = isEmpty || !field.checkValidity();
+
+            if (isInvalid) {
+
+                showError(
+                    field,
+                    isEmpty
+                        ? 'Kolom ini wajib diisi'
+                        : 'Periksa kembali isian kolom ini'
+                );
+
+                if (!firstInvalid) {
+                    firstInvalid = field;
+                }
+
+            } else {
+
+                clearError(field);
 
             }
 
-            /* =====================================
-               VALIDASI FORM
-            ===================================== */
+        });
 
-            const form = document.getElementById('taggingForm');
-            const saveButton = document.getElementById('saveButton');
 
-            if (!form || !saveButton) {
+        // Jika ada kolom yang belum valid
+        if (firstInvalid) {
+
+            focusError(firstInvalid);
+
+            return;
+        }
+
+
+        /* CEK ASSIGNMENT ID */
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = `
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Memeriksa data...</span>
+        `;
+
+        try {
+
+            const result = await checkAssignmentId();
+
+            // Jika Assignment ID sudah digunakan
+            if (result.exists) {
+
+                showError(
+                    assignmentField,
+                    result.message || 'Assignment ID sudah digunakan'
+                );
+
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonHTML;
+
+                focusError(assignmentField);
+
                 return;
             }
 
-            const requiredFields = form.querySelectorAll(
-                'input[required], select[required]'
+
+            /* =====================================
+               JIKA SEMUA DATA VALID
+            ===================================== */
+
+            isSubmitting = true;
+
+            submitButton.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Menyimpan...</span>
+            `;
+
+            // Kirim form tanpa menjalankan listener submit kembali.
+            HTMLFormElement.prototype.submit.call(form);
+
+        } catch (error) {
+
+            console.error(error);
+
+            showError(
+                assignmentField,
+                'Gagal memeriksa Assignment ID, silakan coba lagi'
             );
 
-            requiredFields.forEach(function (field) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonHTML;
 
-                field.addEventListener('input', function () {
-                    field.classList.remove('is-invalid');
-                });
+            focusError(assignmentField);
 
-                field.addEventListener('change', function () {
-                    field.classList.remove('is-invalid');
-                });
+        }
 
-            });
+    });
 
-            form.addEventListener('submit', function (event) {
+});
 
-                let firstInvalid = null;
-
-                requiredFields.forEach(function (field) {
-
-                    if (!field.checkValidity()) {
-
-                        field.classList.add('is-invalid');
-
-                        if (!firstInvalid) {
-                            firstInvalid = field;
-                        }
-
-                    } else {
-
-                        field.classList.remove('is-invalid');
-
-                    }
-
-                });
-
-                if (firstInvalid) {
-
-                    event.preventDefault();
-
-                    firstInvalid.focus();
-                    firstInvalid.reportValidity();
-
-                    return;
-
-                }
-
-                saveButton.disabled = true;
-
-                saveButton.innerHTML = `
-                    <i class="fas fa-spinner fa-spin"></i>
-                    <span>Menyimpan...</span>
-                `;
-
-            });
-
-        });
-    </script>
-
+ </script>
 </body>
 </html>

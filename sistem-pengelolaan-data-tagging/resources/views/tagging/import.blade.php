@@ -130,18 +130,18 @@
             </div>
         @endif
 
-        {{-- NOTIFIKASI VALIDASI --}}
-        @if($errors->any())
-            <div class="alert alert-error toast-alert" role="alert">
-                <i class="fa-solid fa-circle-exclamation"></i>
-                <span>
-                    Terdapat kesalahan saat import data
-                </span>
-                <button type="button" class="alert-close" aria-label="Tutup notifikasi">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-        @endif
+{{-- NOTIFIKASI VALIDASI --}}
+@if($errors->any())
+    <div class="alert alert-error toast-alert" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>
+            {{ $errors->first() }}
+        </span>
+        <button type="button" class="alert-close" aria-label="Tutup notifikasi">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+@endif
 
 
         {{-- WELCOME CARD --}}

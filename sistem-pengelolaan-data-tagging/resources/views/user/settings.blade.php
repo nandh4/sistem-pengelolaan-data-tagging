@@ -45,9 +45,13 @@
 
                     <span class="update-date">
                         @if($recordLastUpdated)
+                            @php
+                                \Carbon\Carbon::setLocale('id');
+                            @endphp
+
                             {{ \Carbon\Carbon::parse($recordLastUpdated)
                                 ->setTimezone('Asia/Jakarta')
-                                ->format('d F Y, H.i') }} WIB
+                                ->translatedFormat('d F Y, H.i') }} WIB
                         @else
                             Belum tersedia
                         @endif
@@ -256,7 +260,7 @@
                         <div class="create-form-group">
 
                             <label for="name">
-                                Nama Lengkap
+                                Nama Pengguna
                                 <span class="required">*</span>
                             </label>
 
@@ -265,7 +269,7 @@
                                 id="name"
                                 name="name"
                                 value="{{ old('name', $accountUser->name) }}"
-                                placeholder="Masukkan nama lengkap"
+                                placeholder="Masukkan nama pengguna"
                                 maxlength="255"
                                 autocomplete="name"
                                 required

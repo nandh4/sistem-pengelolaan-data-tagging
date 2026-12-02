@@ -16,14 +16,14 @@
 {{-- SIDEBAR --}}
 <aside class="sidebar" id="sidebar">
 
-    {{-- DEKORASI SIDEBAR --}}
+    {{-- DEKORASI --}}
     <div class="sidebar-decoration sidebar-decoration-one"></div>
     <div class="sidebar-decoration sidebar-decoration-two"></div>
     <div class="sidebar-decoration sidebar-decoration-three"></div>
     <div class="sidebar-decoration sidebar-decoration-four"></div>
     <div class="sidebar-decoration sidebar-decoration-five"></div>
 
-    {{-- HEADER SIDEBAR --}}
+    {{-- HEADER --}}
     <div class="sidebar-header">
 
         <button
@@ -37,7 +37,6 @@
             <i class="fas fa-bars"></i>
         </button>
 
-        {{-- LOGO DAN IDENTITAS APLIKASI --}}
         <div class="sidebar-brand">
 
             <div class="brand-icon">
@@ -67,7 +66,7 @@
         <span>MENU UTAMA</span>
     </div>
 
-    {{-- MENU SIDEBAR --}}
+    {{-- MENU --}}
     <nav class="sidebar-menu">
 
         {{-- DASHBOARD --}}
@@ -106,7 +105,6 @@
             <span class="menu-text">Lihat Peta</span>
         </a>
 
-
         {{-- MENU KHUSUS ADMIN --}}
         @if(auth()->user()->role === 'admin')
 
@@ -114,7 +112,7 @@
             <a
                 href="{{ route('user.index') }}"
                 class="{{ request()->routeIs('user.index', 'user.create', 'user.edit', 'user.reset-pw') ? 'active' : '' }}"
-                title="Kelola User"
+                title="Kelola Akun User"
             >
                 <span class="menu-icon">
                     <i class="fas fa-user"></i>
@@ -136,7 +134,7 @@
 
         @endif
 
-         {{-- RIWAYAT AKTIVITAS --}}
+        {{-- RIWAYAT AKTIVITAS --}}
         <a
             href="{{ route('activity-logs.index') }}"
             class="{{ request()->routeIs('activity-logs.*') ? 'active' : '' }}"
@@ -172,73 +170,49 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.body.classList.toggle('sidebar-closed', isClosed);
 
-        desktopToggle.setAttribute(
-            'aria-expanded',
-            String(!isClosed)
-        );
+        desktopToggle.setAttribute('aria-expanded', String(!isClosed));
+        desktopToggle.setAttribute('aria-label', isClosed ? 'Buka Sidebar' : 'Tutup Sidebar');
+        desktopToggle.setAttribute('title', isClosed ? 'Buka Sidebar' : 'Tutup Sidebar');
 
-        desktopToggle.setAttribute(
-            'aria-label',
-            isClosed ? 'Buka Sidebar' : 'Tutup Sidebar'
-        );
+        mobileToggle.setAttribute('aria-expanded', String(!isClosed));
+        mobileToggle.setAttribute('aria-label', isClosed ? 'Buka Sidebar' : 'Tutup Sidebar');
 
-        desktopToggle.setAttribute(
-            'title',
-            isClosed ? 'Buka Sidebar' : 'Tutup Sidebar'
-        );
-
-        mobileToggle.setAttribute(
-            'aria-expanded',
-            String(!isClosed)
-        );
-
-        mobileToggle.setAttribute(
-            'aria-label',
-            isClosed ? 'Buka Sidebar' : 'Tutup Sidebar'
-        );
-
-        // Ikon selalu hamburger.
         desktopToggle.innerHTML = '<i class="fas fa-bars"></i>';
         mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
     }
 
-    // Kondisi awal.
+    // KONDISI AWAL
     updateSidebar(isMobile());
 
-    // Tombol hamburger di sidebar.
+    // TOMBOL SIDEBAR
     desktopToggle.addEventListener('click', function () {
-
         const isClosed = document.body.classList.contains('sidebar-closed');
-
         updateSidebar(!isClosed);
     });
 
-    // Tombol hamburger mobile cadangan.
+    // TOMBOL MOBILE
     mobileToggle.addEventListener('click', function () {
-
         const isClosed = document.body.classList.contains('sidebar-closed');
-
         updateSidebar(!isClosed);
     });
 
-    // Tutup sidebar dengan Escape.
+    // TUTUP DENGAN ESCAPE
     document.addEventListener('keydown', function (event) {
-
         if (event.key === 'Escape') {
             updateSidebar(true);
         }
-
     });
 
-    // Sesuaikan dengan ukuran layar.
+    // PENYESUAIAN UKURAN LAYAR
+    let previousMobileState = isMobile();
+
     window.addEventListener('resize', function () {
+        const currentMobileState = isMobile();
 
-        if (isMobile()) {
-            updateSidebar(true);
-        } else {
-            updateSidebar(false);
+        if (currentMobileState !== previousMobileState) {
+            updateSidebar(currentMobileState);
+            previousMobileState = currentMobileState;
         }
-
     });
 
 });

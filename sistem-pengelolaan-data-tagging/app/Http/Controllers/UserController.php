@@ -342,6 +342,6 @@ class UserController extends Controller
 
         return redirect()
             ->route('user.index')
-            ->with('success', 'Password akun ' . $user->name . ' berhasil direset.');
+            ->with('success', 'Password akun ' . $user->name . ' berhasil direset');
     }
 }

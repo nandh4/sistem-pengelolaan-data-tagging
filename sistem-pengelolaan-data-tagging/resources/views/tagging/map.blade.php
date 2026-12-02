@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -14,6 +13,10 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/tagging/map.css') }}">
 
+    {{-- TOM SELECT --}}
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css"
+        rel="stylesheet">
+
     {{-- FONT AWESOME --}}
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -27,6 +30,7 @@
 
     @php
         $accountUser = auth()->user();
+        $isAdmin = $accountUser->role === 'admin';
     @endphp
 
     {{-- SIDEBAR --}}
@@ -56,15 +60,15 @@
                         <div class="user-details">
 
                             <div class="user-name">
-                                {{ auth()->user()->name }}
+                                {{ $accountUser->name }}
                             </div>
 
                             <div class="user-username">
-                                {{ auth()->user()->username }}
+                                {{ $accountUser->username }}
                             </div>
 
                             <span class="user-role">
-                                {{ ucfirst(auth()->user()->role) }}
+                                {{ ucfirst($accountUser->role) }}
                             </span>
 
                         </div>
@@ -76,8 +80,8 @@
                     <div class="user-dropdown" id="userDropdown">
 
                         <div class="dropdown-header">
-                            <strong>{{ auth()->user()->name }}</strong>
-                            <span>{{ auth()->user()->username }}</span>
+                            <strong>{{ $accountUser->name }}</strong>
+                            <span>{{ $accountUser->username }}</span>
                         </div>
 
                         <div class="dropdown-divider"></div>
@@ -184,41 +188,117 @@
                     </div>
 
 
-                    {{-- KECAMATAN --}}
-                    <div class="form-group">
+{{-- KECAMATAN --}}
+<div class="form-group">
 
-                        <label for="kecamatan">
-                            Kecamatan
-                        </label>
+    <label for="kecamatan">
+        Kecamatan
+    </label>
 
-                        <select
-                            name="kecamatan"
-                            id="kecamatan"
-                            class="form-control">
+    <select
+        name="kecamatan"
+        id="kecamatan"
+        class="form-control">
 
-                            <option value="">
-                                Semua Kecamatan
-                            </option>
+        <option value="">
+            Semua Kecamatan
+        </option>
 
-                            @foreach($kecamatans as $kecamatan)
+        @foreach($kecamatans as $kecamatan)
 
-                                <option
-                                    value="{{ $kecamatan->kode_wilayah }}"
-                                    {{ request('kecamatan') == $kecamatan->kode_wilayah ? 'selected' : '' }}>
+            <option
+                value="{{ $kecamatan->kode_wilayah }}"
+                {{ request('kecamatan') == $kecamatan->kode_wilayah ? 'selected' : '' }}>
 
-                                    {{ $kecamatan->nama_wilayah }}
+                {{ $kecamatan->nama_wilayah }}
 
-                                </option>
+            </option>
 
-                            @endforeach
+        @endforeach
 
-                        </select>
+    </select>
 
-                    </div>
-
-                </div>
+</div>
 
 
+
+
+{{-- DATASET --}}
+<div class="form-group batch-filter-group">
+
+    <label for="batch_id">
+        Dataset
+    </label>
+
+    <select name="batch_id" id="batch_id">
+
+        @if(!$isAdmin)
+
+            <option value="all"
+                {{ (string) $batchFilter === 'all' ? 'selected' : '' }}>
+                Semua Dataset
+            </option>
+
+        @endif
+
+        @foreach($importBatches as $batch)
+
+            <option
+                value="{{ $batch->id }}"
+                {{ (string) $batchFilter === (string) $batch->id ? 'selected' : '' }}>
+
+                {{ $batch->batch_name ?: $batch->source_file ?: 'Dataset tanpa nama' }}
+                — {{ $batch->admin_name }}
+                ({{ $batch->is_active ? 'Aktif' : 'Arsip' }})
+
+            </option>
+
+        @endforeach
+
+        
+
+    </select>
+
+</div>
+
+{{-- ADMIN PEMILIK --}}
+@if($showAdminFilter)
+
+    <div class="form-group">
+
+        <label for="admin_pemilik">
+            Admin Pemilik
+        </label>
+
+        <select
+            name="admin_pemilik"
+            id="admin_pemilik"
+            class="form-control">
+
+            <option value="">
+                Semua Admin
+            </option>
+
+            @foreach($adminFilterOptions as $admin)
+
+                <option
+                    value="{{ $admin->id }}"
+                    {{ request('admin_pemilik') == $admin->id ? 'selected' : '' }}>
+
+                    {{ $admin->name }}
+
+                </option>
+
+            @endforeach
+
+        </select>
+
+    </div>
+
+@endif
+
+
+                {{-- TOMBOL FILTER --}}
                 <div class="filter-actions map-filter-actions">
 
                     <button type="submit" class="btn-primary">
@@ -272,7 +352,6 @@
 
                         <div class="create-form-title-icon">
                             <i class="fas fa-map-location-dot"></i>
-
                         </div>
 
                         <div>
@@ -323,12 +402,42 @@
     @include('layouts.footer')
 
 
+    {{-- TOM SELECT JS --}}
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
     {{-- LEAFLET JS --}}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+
+            /* =====================================
+               TOM SELECT DATASET
+            ===================================== */
+
+ 
+const batchSelect = document.getElementById('batch_id');
+
+if (batchSelect && typeof TomSelect !== 'undefined') {
+    if (!batchSelect.tomselect) {
+        new TomSelect(batchSelect, {
+            create: false,
+            allowEmptyOption: true,
+            searchField: ['text'],
+            placeholder: 'Pilih dataset...',
+            maxOptions: null,
+            dropdownParent: 'body',
+            render: {
+                no_results: function () {
+                    return '<div class="no-results">Dataset tidak ditemukan</div>';
+                }
+            }
+        });
+    }
+}
+
+
 
             /* =====================================
                DROPDOWN PROFILE
@@ -709,7 +818,7 @@
                     <i class="fa-solid fa-map-location-dot"></i>
                     <h3>Lokasi Tidak Ditemukan</h3>
                     <p>
-                        Tidak ada data yang sesuai dengan pencarian atau filter yang dipilih
+                        
                     </p>
                 `;
 

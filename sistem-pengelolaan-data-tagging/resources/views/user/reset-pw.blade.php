@@ -43,10 +43,14 @@
                     </span>
 
                     <span class="update-date">
-                         @if($recordLastUpdated)
+                                            @if($recordLastUpdated)
+                            @php
+                                \Carbon\Carbon::setLocale('id');
+                            @endphp
+
                             {{ \Carbon\Carbon::parse($recordLastUpdated)
                                 ->setTimezone('Asia/Jakarta')
-                                ->format('d F Y, H.i') }} WIB
+                                ->translatedFormat('d F Y, H.i') }} WIB
                         @else
                             Belum tersedia
                         @endif
